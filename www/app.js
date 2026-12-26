@@ -241,7 +241,8 @@
     topSub: document.getElementById('top-subtitle'),
     clock: document.getElementById('nst-clock'),
     langBtn: document.getElementById('btn-lang-toggle'),
-    shareBtn: document.getElementById('btn-share-app'),
+    brandHomeBtn: document.getElementById('btn-brand-home'),
+    headerBackBtn: document.getElementById('btn-header-back'),
     offlineBanner: document.getElementById('offline-banner'),
     calPane: document.getElementById('calendar-tab-pane'),
     calFrame: document.getElementById('calendar-frame'),
@@ -268,6 +269,7 @@
     lang: localStorage.getItem(STORAGE_LANG) || 'en',
     theme: localStorage.getItem(STORAGE_THEME) || 'light',
     tab: 'home',
+    tabHistory: [],
     cat: 'all',
     search: '',
     pins: safeParse(localStorage.getItem(STORAGE_PINS), ['calendar', 'gold-np', 'forex-np', 'nepal-land']),
@@ -606,7 +608,11 @@
 
   els.viewerBack.addEventListener('click', closeTool);
 
-  function switchTab(tabId) {
+  function switchTab(tabId, skipHistory) {
+    if (!skipHistory && tabId !== state.tab) {
+      state.tabHistory.push(state.tab);
+      if (state.tabHistory.length > 20) state.tabHistory.shift();
+    }
     state.tab = tabId;
     if (tabId !== 'tools') state.search = '';
     if (tabId === 'calendar' && !state.calLoaded) {
@@ -617,6 +623,33 @@
     }
     triggerHaptic();
     render();
+  }
+
+  function goBackPrevious() {
+    if (els.gsModal && !els.gsModal.classList.contains('hidden')) {
+      closeGlobalSearch();
+      return;
+    }
+    if (state.activeTool) {
+      closeTool();
+      return;
+    }
+    if (state.tabHistory.length > 0) {
+      const prevTab = state.tabHistory.pop();
+      switchTab(prevTab, true);
+      return;
+    }
+    if (state.tab !== 'home') {
+      switchTab('home', true);
+    }
+  }
+
+  function goHome() {
+    closeGlobalSearch();
+    if (state.activeTool) closeTool();
+    state.search = '';
+    state.tabHistory = [];
+    switchTab('home', true);
   }
 
   function toggleLang() {
@@ -1124,6 +1157,9 @@
     const c = t();
     els.topSub.textContent = c.topSub;
     els.langBtn.textContent = state.lang === 'en' ? 'ने' : 'EN';
+    if (els.headerBackBtn) {
+      els.headerBackBtn.classList.toggle('hidden', state.tab === 'home' && state.tabHistory.length === 0);
+    }
     els.offlineBanner.textContent = c.offlineBanner;
     els.offlineBanner.classList.toggle('hidden', state.online);
 
@@ -1353,22 +1389,8 @@
 
   // Top bar actions
   els.langBtn.addEventListener('click', toggleLang);
-  els.shareBtn.addEventListener('click', async () => {
-    const data = {
-      title: 'NepaCalc',
-      text: 'Nepali Calendar 2083, Gold/Silver, NRB Forex & Nepal Calculators.',
-      url: SITE_BASE,
-    };
-    try {
-      const share = getCapPlugin('Share');
-      if (share) await share.share(data);
-      else if (navigator.share) await navigator.share(data);
-      else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(SITE_BASE);
-        showToast(t().copied);
-      }
-    } catch (_) {}
-  });
+  if (els.brandHomeBtn) els.brandHomeBtn.addEventListener('click', goHome);
+  if (els.headerBackBtn) els.headerBackBtn.addEventListener('click', goBackPrevious);
 
   // Preferences hydration
   async function hydratePreferences() {
@@ -1416,10 +1438,11 @@
     if (!appPlugin) return;
     try {
       appPlugin.addListener('backButton', ({ canGoBack }) => {
-        if (els.gsModal && !els.gsModal.classList.contains('hidden')) { closeGlobalSearch(); return; }
-        if (state.activeTool) { closeTool(); return; }
+        if ((els.gsModal && !els.gsModal.classList.contains('hidden')) || state.activeTool || state.tabHistory.length > 0 || state.tab !== 'home') {
+          goBackPrevious();
+          return;
+        }
         if (state.search) { state.search = ''; render(); return; }
-        if (state.tab !== 'home') { switchTab('home'); return; }
         if (canGoBack) window.history.back();
         else appPlugin.exitApp();
       });

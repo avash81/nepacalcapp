@@ -27,13 +27,20 @@
       <!-- Top App Bar -->
       <header class="top-bar">
         <div class="top-bar-left">
-          <div class="brand-mark" aria-hidden="true">
-            <img src="./logo.webp" alt="" onerror="this.style.display='none';this.parentElement.textContent='NC';" />
-          </div>
-          <div class="brand-text">
-            <div class="brand-title">NepaCalc</div>
-            <div id="top-subtitle" class="brand-sub">Nepali Patro &amp; Tools</div>
-          </div>
+          <button id="btn-header-back" class="icon-btn icon-only hidden" type="button" aria-label="Go back" title="Go back">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <button id="btn-brand-home" class="brand-home-btn" type="button" aria-label="NepaCalc Home">
+            <div class="brand-mark" aria-hidden="true">
+              <img src="./logo.webp" alt="" onerror="this.style.display='none';this.parentElement.textContent='NC';" />
+            </div>
+            <div class="brand-text">
+              <div class="brand-title">NepaCalc</div>
+              <div id="top-subtitle" class="brand-sub">Nepali Patro &amp; Tools</div>
+            </div>
+          </button>
         </div>
         <div class="top-bar-right">
           <button id="btn-global-search" class="icon-btn header-search-btn" type="button" aria-label="Search tools">
@@ -45,15 +52,6 @@
           </button>
           <span id="nst-clock" class="clock-chip" aria-label="Nepal Standard Time">--:-- NST</span>
           <button id="btn-lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Toggle language">ने</button>
-          <button id="btn-share-app" class="icon-btn icon-only" type="button" aria-label="Share NepaCalc">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-          </button>
         </div>
       </header>
 

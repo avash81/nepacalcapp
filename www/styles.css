@@ -113,10 +113,30 @@ h3,
 .top-bar-left {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
+}
+
+.brand-home-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  padding: 2px 4px 2px 0;
+  margin: 0;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: opacity 0.12s ease;
+}
+
+.brand-home-btn:active {
+  opacity: 0.82;
 }
 
 .brand-mark {
