@@ -36,6 +36,13 @@
           </div>
         </div>
         <div class="top-bar-right">
+          <button id="btn-global-search" class="icon-btn header-search-btn" type="button" aria-label="Search tools">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="header-search-text">Search</span>
+          </button>
           <span id="nst-clock" class="clock-chip" aria-label="Nepal Standard Time">--:-- NST</span>
           <button id="btn-lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Toggle language">ने</button>
           <button id="btn-share-app" class="icon-btn icon-only" type="button" aria-label="Share NepaCalc">
@@ -77,19 +84,47 @@
             <span id="viewer-back-label">Back</span>
           </button>
           <div id="viewer-title" class="viewer-title">Tool</div>
-          <a id="viewer-external-btn" class="viewer-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open full page" title="Open full page">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-              <polyline points="15 3 21 3 21 9"></polyline>
-              <line x1="10" y1="14" x2="21" y2="3"></line>
-            </svg>
-          </a>
+          <div class="viewer-actions">
+            <button id="viewer-search-btn" class="viewer-icon-btn viewer-btn-plain" type="button" aria-label="Search tools" title="Search tools">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+            <a id="viewer-external-btn" class="viewer-icon-btn" href="#" target="_blank" rel="noopener noreferrer" aria-label="Open full page" title="Open full page">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
         </div>
         <div id="viewer-loading" class="pane-loading">
           <div class="spinner" aria-hidden="true"></div>
           <span id="viewer-loading-label">Loading...</span>
         </div>
         <iframe id="viewer-frame" class="viewer-frame" title="NepaCalc tool" src="about:blank"></iframe>
+      </section>
+
+      <!-- Global Quick Search Overlay (accessible from every tab & tool) -->
+      <section id="global-search-modal" class="global-search-backdrop hidden" aria-label="Quick search" role="dialog" aria-modal="true">
+        <div class="global-search-card">
+          <div class="global-search-head">
+            <div class="search-box" style="margin:0;flex:1;">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <input id="global-search-input" class="search-input" type="text" inputmode="search" placeholder="Search" autocomplete="off" />
+              <button type="button" id="global-search-clear" class="search-clear hidden" aria-label="Clear search">&times;</button>
+            </div>
+            <button type="button" id="global-search-close" class="gs-close-btn" aria-label="Close search">Cancel</button>
+          </div>
+          <div id="global-search-results" class="global-search-results"></div>
+        </div>
       </section>
 
       <!-- Bottom Navigation Bar -->

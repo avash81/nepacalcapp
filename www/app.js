@@ -255,6 +255,13 @@
     viewerExt: document.getElementById('viewer-external-btn'),
     viewerLoading: document.getElementById('viewer-loading'),
     viewerLoadingLabel: document.getElementById('viewer-loading-label'),
+    globalSearchBtn: document.getElementById('btn-global-search'),
+    viewerSearchBtn: document.getElementById('viewer-search-btn'),
+    gsModal: document.getElementById('global-search-modal'),
+    gsInput: document.getElementById('global-search-input'),
+    gsClear: document.getElementById('global-search-clear'),
+    gsClose: document.getElementById('global-search-close'),
+    gsResults: document.getElementById('global-search-results'),
   };
 
   let state = {
@@ -1255,6 +1262,95 @@
     }
   }
 
+  // Global quick search overlay (works from every tab & inside any open tool)
+  function renderGlobalSearchResults(query) {
+    if (!els.gsResults) return;
+    const q = (query || '').trim().toLowerCase();
+    const list = q
+      ? TOOLS.filter((tool) => (
+          tool.title.toLowerCase().includes(q) ||
+          (tool.titleNe && tool.titleNe.toLowerCase().includes(q)) ||
+          tool.desc.toLowerCase().includes(q) ||
+          (tool.descNe && tool.descNe.toLowerCase().includes(q)) ||
+          tool.kw.toLowerCase().includes(q)
+        ))
+      : TOOLS.slice(0, 14);
+    if (!list.length) {
+      els.gsResults.innerHTML = `<div class="empty-state">${esc(t().noResults)}</div>`;
+      return;
+    }
+    els.gsResults.innerHTML = list.map((tool) => {
+      const name = state.lang === 'ne' && tool.titleNe ? tool.titleNe : tool.title;
+      const desc = state.lang === 'ne' && tool.descNe ? tool.descNe : tool.desc;
+      return `
+        <button type="button" class="gs-item" data-gs-tool="${tool.id}">
+          <span class="tool-icon-sm tone-${tool.tone}" aria-hidden="true">${ICONS[tool.icon] || ICONS.tools}</span>
+          <span class="gs-item-copy">
+            <strong>${esc(name)}</strong>
+            <span>${esc(desc)}</span>
+          </span>
+          <span aria-hidden="true" style="color:var(--muted);">${ICONS.arrowRight}</span>
+        </button>
+      `;
+    }).join('');
+    els.gsResults.querySelectorAll('[data-gs-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-gs-tool');
+        closeGlobalSearch();
+        openTool(id);
+      });
+    });
+  }
+
+  function openGlobalSearch() {
+    if (!els.gsModal || !els.gsInput) return;
+    els.gsInput.placeholder = t().searchPlaceholder;
+    els.gsClose.textContent = state.lang === 'ne' ? 'बन्द' : 'Cancel';
+    els.gsModal.classList.remove('hidden');
+    els.gsClear.classList.toggle('hidden', !els.gsInput.value);
+    renderGlobalSearchResults(els.gsInput.value);
+    setTimeout(() => els.gsInput.focus(), 20);
+    triggerHaptic();
+  }
+
+  function closeGlobalSearch() {
+    if (!els.gsModal) return;
+    els.gsModal.classList.add('hidden');
+    if (els.gsInput) els.gsInput.value = '';
+    if (els.gsClear) els.gsClear.classList.add('hidden');
+  }
+
+  if (els.globalSearchBtn) els.globalSearchBtn.addEventListener('click', openGlobalSearch);
+  if (els.viewerSearchBtn) els.viewerSearchBtn.addEventListener('click', openGlobalSearch);
+  if (els.gsClose) els.gsClose.addEventListener('click', closeGlobalSearch);
+  if (els.gsModal) {
+    els.gsModal.addEventListener('click', (e) => {
+      if (e.target === els.gsModal) closeGlobalSearch();
+    });
+  }
+  if (els.gsInput) {
+    els.gsInput.addEventListener('input', () => {
+      els.gsClear.classList.toggle('hidden', !els.gsInput.value);
+      renderGlobalSearchResults(els.gsInput.value);
+    });
+  }
+  if (els.gsClear) {
+    els.gsClear.addEventListener('click', () => {
+      els.gsInput.value = '';
+      els.gsClear.classList.add('hidden');
+      renderGlobalSearchResults('');
+      els.gsInput.focus();
+    });
+  }
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openGlobalSearch();
+    } else if (e.key === 'Escape' && els.gsModal && !els.gsModal.classList.contains('hidden')) {
+      closeGlobalSearch();
+    }
+  });
+
   // Top bar actions
   els.langBtn.addEventListener('click', toggleLang);
   els.shareBtn.addEventListener('click', async () => {
@@ -1320,6 +1416,7 @@
     if (!appPlugin) return;
     try {
       appPlugin.addListener('backButton', ({ canGoBack }) => {
+        if (els.gsModal && !els.gsModal.classList.contains('hidden')) { closeGlobalSearch(); return; }
         if (state.activeTool) { closeTool(); return; }
         if (state.search) { state.search = ''; render(); return; }
         if (state.tab !== 'home') { switchTab('home'); return; }
