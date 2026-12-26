@@ -63,14 +63,13 @@
     { id: 'de-gold', cat: 'rates', icon: 'coins', tone: 'slate', title: 'Germany Gold & Silver', titleNe: 'जर्मनी सुन र चाँदी', desc: 'Live EUR bullion rates', path: '/international/germany-gold-silver/', kw: 'germany eur gold silver' },
     { id: 'fr-gold', cat: 'rates', icon: 'coins', tone: 'blue', title: 'France Gold & Silver', titleNe: 'फ्रान्स सुन र चाँदी', desc: 'Live EUR bullion rates', path: '/international/france-gold-silver/', kw: 'france eur gold silver' },
     { id: 'nl-gold', cat: 'rates', icon: 'coins', tone: 'orange', title: 'Netherlands Gold', titleNe: 'नेदरल्यान्ड्स सुन र चाँदी', desc: 'Live EUR bullion rates', path: '/international/netherlands-gold-silver/', kw: 'netherlands eur gold silver' },
-    { id: 'intl-dubai', cat: 'rates', icon: 'coins', tone: 'amber', title: 'Dubai Gold (Intl)', titleNe: 'दुबई सुन दर', desc: 'Live AED 24K/22K/18K rates', path: '/international/dubai-gold-rate/', kw: 'dubai uae aed gold rate' },
+    { id: 'dubai-gold', cat: 'rates', icon: 'coins', tone: 'amber', title: 'Dubai Gold Rate', titleNe: 'दुबई सुन दर', desc: 'Live AED 24K/22K/18K rates', path: '/international/dubai-gold-rate/', kw: 'dubai uae aed gold rate' },
     { id: 'platinum-intl', cat: 'rates', icon: 'rates', tone: 'slate', title: 'Global Platinum', titleNe: 'प्लाटिनम दर', desc: 'Live international platinum', path: '/international/platinum/', kw: 'platinum global metal price' },
     { id: 'palladium-intl', cat: 'rates', icon: 'rates', tone: 'purple', title: 'Global Palladium', titleNe: 'प्यालेडियम दर', desc: 'Live international palladium', path: '/international/palladium/', kw: 'palladium global metal price' },
     { id: 'copper-intl', cat: 'rates', icon: 'rates', tone: 'orange', title: 'Global Copper Price', titleNe: 'विश्व तामाको भाउ', desc: 'International copper market rate', descNe: 'अन्तर्राष्ट्रिय तामा बजार दर', path: '/international/copper/', kw: 'copper international metal rate' },
     { id: 'gs-ratio', cat: 'rates', icon: 'scale', tone: 'indigo', title: 'Gold/Silver Ratio', titleNe: 'सुन/चाँदी अनुपात', desc: 'Global XAU/XAG ratio tracker', path: '/international/gold-silver-ratio/', kw: 'gold silver ratio xau xag' },
     { id: 'btc-intl', cat: 'rates', icon: 'rates', tone: 'amber', title: 'Bitcoin Price', titleNe: 'बिटकोइन दर', desc: 'Global BTC/USD live rate', path: '/international/bitcoin/', kw: 'bitcoin btc crypto price' },
     { id: 'rate-history', cat: 'rates', icon: 'rates', tone: 'blue', title: 'Gold Rate History', titleNe: 'सुन भाउ इतिहास', desc: 'Historical gold & silver chart', path: '/market-rates/history/', kw: 'gold silver history chart nepal' },
-    { id: 'dubai-gold', cat: 'rates', icon: 'coins', tone: 'orange', title: 'Dubai Gold Rate', titleNe: 'दुबई सुनको भाउ', desc: 'UAE 24K, 22K & 18K rate', path: '/market-rates/dubai-gold-rate/', kw: 'dubai uae gold aed rate' },
     { id: 'remittance', cat: 'rates', icon: 'wallet', tone: 'teal', title: 'Remittance Guide', titleNe: 'रेमिट्यान्स दर', desc: 'Compare transfer rates to Nepal', path: '/market-rates/remittance/', kw: 'remittance send money nepal npr' },
     { id: 'gold-conv', cat: 'rates', icon: 'scale', tone: 'amber', title: 'Gold Converter', titleNe: 'सुन तौल कन्भर्टर', desc: 'Tola, Aana, Gram & Lal', path: '/calculator/gold-converter/', kw: 'tola aana gram lal gold weight' },
     { id: 'silver-conv', cat: 'rates', icon: 'scale', tone: 'slate', title: 'Silver Converter', titleNe: 'चाँदी तौल कन्भर्टर', desc: 'Tola to gram & price calc', path: '/calculator/silver-converter/', kw: 'silver converter tola gram' },
@@ -425,15 +424,48 @@
           }
         });
 
-        // Clean app-only mode: hide long SEO/FAQ/guide blocks below the interactive calculator
-        const seoHeadings = ['frequently asked questions', 'how to convert', 'how to calculate', 'official calendar reference', 'need to convert multiple dates', 'historical date conversion'];
-        doc.querySelectorAll('h2').forEach((h2) => {
-          const txt = (h2.textContent || '').trim().toLowerCase();
+        // Clean app-only mode: hide long SEO/FAQ/cross-link/methodology blocks below the interactive tool
+        const seoHeadings = [
+          'frequently asked questions',
+          'how to convert',
+          'how to calculate',
+          'how to use',
+          'official calendar reference',
+          'need to convert multiple dates',
+          'historical date conversion',
+          'international gold & silver markets',
+          'useful tools',
+          'market intelligence',
+          'direct answers for market research',
+          'why does nepal',
+          'what affects gold prices',
+          'before buying gold',
+          'spot vs. bullion',
+          'spot vs retail',
+          'how to check gold value',
+          'understanding the nepal gold',
+          'resident vs non-resident',
+          'are allowances taxable',
+          'business, freelance',
+          'related calculators',
+          'related tools',
+        ];
+        doc.querySelectorAll('h2, h3').forEach((h) => {
+          const txt = (h.textContent || '').trim().toLowerCase();
           if (seoHeadings.some((k) => txt.includes(k))) {
-            const container = h2.closest('.mt-12, .mt-10, .mt-8, section, .prose');
+            const container = h.closest('.mt-12, .mt-10, .mt-8, .pt-8, section, .prose, .card');
             if (container && !container.querySelector('input, select')) {
               container.style.setProperty('display', 'none', 'important');
             }
+          }
+        });
+
+        // Hide "Research & Methodology:" footer link strip on international & market rate pages
+        doc.querySelectorAll('div, p, section').forEach((el) => {
+          if (el.children.length > 10) return;
+          const t = (el.textContent || '').trim();
+          if (t.startsWith('Research & Methodology:') || t === 'Report data issue ->') {
+            el.style.setProperty('display', 'none', 'important');
           }
         });
         // Move active tab first in Nepali Date / Calendar tab row so it is never clipped
