@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NepaCalc</string>
+    <string name="title_activity_main">NepaCalc</string>
+    <string name="package_name">com.nepacalc.app</string>
+    <string name="custom_url_scheme">com.nepacalc.app</string>
+</resources>
