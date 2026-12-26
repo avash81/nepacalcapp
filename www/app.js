@@ -149,7 +149,7 @@
       forexCalc: 'Quick Forex to NPR',
       pinnedTitle: 'Pinned Tools',
       allToolsTitle: 'Nepal Calculators & Tools',
-      searchPlaceholder: 'Search Patro, gold, tax, land, NEA...',
+      searchPlaceholder: 'Search',
       noResults: 'No matching Nepal tool found.',
       nrbTableTitle: 'NRB Official Exchange Rates',
       currency: 'Currency',
@@ -201,7 +201,7 @@
       forexCalc: 'छिटो विदेशी मुद्रा (NPR)',
       pinnedTitle: 'पिन गरिएका टुलहरू',
       allToolsTitle: 'नेपाल क्याल्कुलेटर र टुलहरू',
-      searchPlaceholder: 'पात्रो, सुन, कर, जग्गा, NEA खोज्नुहोस्...',
+      searchPlaceholder: 'खोज्नुहोस्',
       noResults: 'मिल्दो टुल भेटिएन।',
       nrbTableTitle: 'NRB आधिकारिक विनिमय दर',
       currency: 'मुद्रा',
@@ -266,7 +266,7 @@
     search: '',
     pins: safeParse(localStorage.getItem(STORAGE_PINS), ['calendar', 'gold-np', 'forex-np', 'nepal-land']),
     rates: safeParse(localStorage.getItem(STORAGE_RATES), null),
-    fxAmount: 100,
+    fxAmount: '',
     fxIso: 'USD',
     online: navigator.onLine,
     activeTool: null,
@@ -623,12 +623,14 @@
   }
 
   function getFxConvertedText() {
+    if (state.fxAmount === '' || state.fxAmount === null || state.fxAmount === undefined) return 'Rs. --';
+    const amt = Number(state.fxAmount);
+    if (Number.isNaN(amt) || amt < 0) return 'Rs. --';
     const list = getNrbRates();
     const row = list.find((r) => r.iso3 === state.fxIso);
     if (!row) return 'Rs. --';
     const unit = Number(row.unit) || 1;
     const sell = Number(row.sell) || 0;
-    const amt = Number(state.fxAmount) || 0;
     const npr = (amt / unit) * sell;
     return `Rs. ${npr.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
   }
@@ -762,7 +764,7 @@
           <button type="button" class="card-action" data-open-tool="forex-np">${esc(c.seeAll)} ${ICONS.arrowRight}</button>
         </div>
         <div class="fx-calc">
-          <input id="fx-amount-input" class="fx-input" type="number" inputmode="decimal" min="0" step="any" value="${esc(state.fxAmount)}" />
+          <input id="fx-amount-input" class="fx-input" type="number" inputmode="decimal" min="0" step="any" value="${esc(state.fxAmount)}" aria-label="Amount" />
           <select id="fx-iso-select" class="fx-select" aria-label="Currency">
             ${list.map((r) => `<option value="${esc(r.iso3)}" ${r.iso3 === state.fxIso ? 'selected' : ''}>${esc(r.iso3)}</option>`).join('')}
           </select>
@@ -1250,6 +1252,12 @@
   initNetwork();
   initBackButton();
   refreshRates(false);
+
+  // Auto-refresh live rates when app returns to foreground (daily freshness)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refreshRates(false);
+  });
+  setInterval(() => refreshRates(false), 6 * 60 * 60 * 1000);
 
   // Register PWA service worker for desktop/browser install (skip inside native Capacitor shell)
   const isNativeCap = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
