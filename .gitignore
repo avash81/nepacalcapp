@@ -1,15 +1,6 @@
 # Dependencies
 node_modules/
 
-# Synced website output inside www/ (keep only app shell files in git)
-www/*
-!www/index.html
-!www/styles.css
-!www/app.js
-!www/offline.html
-!www/manifest.webmanifest
-!www/sw.js
-
 # Android build outputs & signing secrets
 android/app/build/
 android/build/

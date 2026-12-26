@@ -1,0 +1,104 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NepaCalc//Nepali Calendar Holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nepal Public Holidays 2084 BS
+X-WR-TIMEZONE:Asia/Kathmandu
+BEGIN:VEVENT
+UID:2084-01-01-nepali-new-year-2084-bs@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Nepali New Year 2084 BS (नयाँ वर्ष २०८४)
+DESCRIPTION:1 Baisakh 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-01-02-ram-navami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Ram Navami (राम नवमी)
+DESCRIPTION:2 Baisakh 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-01-18-international-labour-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:International Labour Day (अन्तर्राष्ट्रिय श्रमिक दिवस)
+DESCRIPTION:18 Baisakh 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-02-15-ganatantra-diwas-republic-day-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270530
+SUMMARY:Ganatantra Diwas (Republic Day) (गणतन्त्र दिवस)
+DESCRIPTION:15 Jestha 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-06-03-constitution-day-samvidhan-diwas-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270920
+DTEND;VALUE=DATE:20270921
+SUMMARY:Constitution Day (Samvidhan Diwas) (संविधान दिवस)
+DESCRIPTION:3 Ashwin 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-06-14-ghatasthapana-dashain-2084-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271002
+SUMMARY:Ghatasthapana (Dashain 2084) (घटस्थापना (बडादशैं २०८४))
+DESCRIPTION:14 Ashwin 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-06-20-fulpati-maha-ashtami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:Fulpati / Maha Ashtami (फूलपाती / महाष्टमी)
+DESCRIPTION:20 Ashwin 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-06-22-maha-navami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Maha Navami (महानवमी)
+DESCRIPTION:22 Ashwin 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-06-23-vijaya-dashami-tika-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Vijaya Dashami (Tika) (विजया दशमी (टीका))
+DESCRIPTION:23 Ashwin 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-07-12-laxmi-puja-deepawali-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Laxmi Puja (Deepawali) (लक्ष्मी पूजा)
+DESCRIPTION:12 Kartik 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-07-14-bhai-tika@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Bhai Tika (भाइटीका)
+DESCRIPTION:14 Kartik 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+BEGIN:VEVENT
+UID:2084-10-01-maghe-sankranti-maghi@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Maghe Sankranti / Maghi (माघे संक्रान्ति)
+DESCRIPTION:1 Magh 2084 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2084/
+END:VEVENT
+END:VCALENDAR

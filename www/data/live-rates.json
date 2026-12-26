@@ -1,0 +1,25 @@
+{
+  "gold": {
+    "tolaNPR": {
+      "current": 248100,
+      "previous": 245600
+    },
+    "tenGramNPR": 212705,
+    "tejabiTolaNPR": 247400
+  },
+  "silver": {
+    "tolaNPR": {
+      "current": 3110,
+      "previous": 3045
+    },
+    "tenGramNPR": 2666.5
+  },
+  "source": "FENEGOSIDA",
+  "source_url": "https://api.fenegosida.org/api/website/v1/Dashboard/today",
+  "source_name": "Federation of Nepal Gold & Silver Dealers’ Association",
+  "rate_date": "2026-12-24",
+  "published_at": "2026-12-24T04:48:21.459+00:00",
+  "fetched_at": "2026-12-24T04:51:58.019Z",
+  "status": "verified",
+  "_version": "2026-12-24T04:48:21.459+00:00_248100_3110"
+}

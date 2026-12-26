@@ -1,0 +1,988 @@
+{
+  "meta": {
+    "title": "International Gold & Silver Historical Price Data (1970-2026)",
+    "currency": "USD",
+    "baseUnit": "Troy Ounce (31.1034768 grams)",
+    "sources": "World Bank Commodity Markets (Pink Sheet 1960-2024), London Bullion Market Association (LBMA fixings 1970-2026), COMEX CME Continuous Futures (2000-2026), MeasuringWorth Academic Historical Series",
+    "lastUpdated": "2026-12-24T04:42:53.211Z",
+    "totalYears": 57,
+    "status": "official_verified"
+  },
+  "milestones": {
+    "gold": {
+      "allTimeHigh": {
+        "rate": 5586.2,
+        "date": "2026-01-28",
+        "year": 2026,
+        "description": "Global de-dollarization and massive institutional bullion accumulation lifted gold to its record peak."
+      },
+      "allTimeLow": {
+        "rate": 34.75,
+        "date": "1970-01-16",
+        "year": 1970,
+        "description": "Statutory Bretton Woods gold convertibility peg ($35/oz) before President Nixon ended dollar convertibility."
+      },
+      "biggestOneDayGain": {
+        "pct": 13.5,
+        "date": "1980-01-21",
+        "description": "Intense stagflation buying and geopolitical instability triggered historic single-day spike."
+      }
+    },
+    "silver": {
+      "allTimeHigh": {
+        "rate": 121.3,
+        "date": "2026-02-14",
+        "year": 2026,
+        "description": "Record industrial demand from photovoltaics, EV manufacturing, and severe global physical supply deficits."
+      },
+      "allTimeLow": {
+        "rate": 1.29,
+        "date": "1971-11-03",
+        "year": 1971,
+        "description": "Pre-stagflation baseline silver market rate."
+      }
+    },
+    "goldSilverRatio": {
+      "allTimeHigh": {
+        "ratio": 125.6,
+        "year": 2020,
+        "description": "March 2020 pandemic liquidity freeze: gold held safe-haven value while industrial silver plummeted."
+      },
+      "allTimeLow": {
+        "ratio": 15.2,
+        "year": 1980,
+        "description": "January 1980 Hunt Brothers silver squeeze briefly compressed the gold-silver ratio to historical parity."
+      }
+    }
+  },
+  "cagr": {
+    "gold": {
+      "fiveYear": 14.12,
+      "tenYear": 11.9,
+      "twentyYear": 8.97,
+      "fiftyYear": 6.65
+    },
+    "silver": {
+      "fiveYear": 12.09,
+      "tenYear": 9.98,
+      "twentyYear": 6.02,
+      "fiftyYear": 4.6
+    }
+  },
+  "goldYearly": [
+    {
+      "year": 2026,
+      "avg": 4401.38,
+      "high": 5586.2,
+      "low": 3425.2,
+      "close": 3654.1,
+      "returnPct": -15.83
+    },
+    {
+      "year": 2025,
+      "avg": 3466.09,
+      "high": 4584,
+      "low": 2624.6,
+      "close": 4341.1,
+      "returnPct": 64.37
+    },
+    {
+      "year": 2024,
+      "avg": 2404.71,
+      "high": 2801.8,
+      "low": 1996.4,
+      "close": 2641,
+      "returnPct": 27.47
+    },
+    {
+      "year": 2023,
+      "avg": 1954.52,
+      "high": 2152.3,
+      "low": 1810.8,
+      "close": 2071.8,
+      "returnPct": 13.45
+    },
+    {
+      "year": 2022,
+      "avg": 1805.19,
+      "high": 2078.8,
+      "low": 1618.3,
+      "close": 1826.2,
+      "returnPct": -0.13
+    },
+    {
+      "year": 2021,
+      "avg": 1798.91,
+      "high": 1962.5,
+      "low": 1673.3,
+      "close": 1828.6,
+      "returnPct": -3.51
+    },
+    {
+      "year": 2020,
+      "avg": 1776.81,
+      "high": 2089.2,
+      "low": 1452.1,
+      "close": 1895.1,
+      "returnPct": 24.72
+    },
+    {
+      "year": 2019,
+      "avg": 1392.72,
+      "high": 1553.2,
+      "low": 1266,
+      "close": 1519.5,
+      "returnPct": 18.87
+    },
+    {
+      "year": 2018,
+      "avg": 1267.6,
+      "high": 1365.4,
+      "low": 1161.4,
+      "close": 1278.3,
+      "returnPct": -2.14
+    },
+    {
+      "year": 2017,
+      "avg": 1257.7,
+      "high": 1355.8,
+      "low": 1146.5,
+      "close": 1306.3,
+      "returnPct": 13.59
+    },
+    {
+      "year": 2016,
+      "avg": 1249.71,
+      "high": 1374.9,
+      "low": 1063.2,
+      "close": 1150,
+      "returnPct": 8.46
+    },
+    {
+      "year": 2015,
+      "avg": 1158.84,
+      "high": 1303.5,
+      "low": 1046.2,
+      "close": 1060.3,
+      "returnPct": -10.44
+    },
+    {
+      "year": 2014,
+      "avg": 1265.82,
+      "high": 1391.4,
+      "low": 1133,
+      "close": 1183.9,
+      "returnPct": -1.5
+    },
+    {
+      "year": 2013,
+      "avg": 1408.66,
+      "high": 1694.7,
+      "low": 1182,
+      "close": 1201.9,
+      "returnPct": -28.24
+    },
+    {
+      "year": 2012,
+      "avg": 1668.84,
+      "high": 1794.8,
+      "low": 1528.5,
+      "close": 1674.8,
+      "returnPct": 6.96
+    },
+    {
+      "year": 2011,
+      "avg": 1572.14,
+      "high": 1911.6,
+      "low": 1307.7,
+      "close": 1565.8,
+      "returnPct": 10.18
+    },
+    {
+      "year": 2010,
+      "avg": 1227.5,
+      "high": 1431.1,
+      "low": 1045.2,
+      "close": 1421.1,
+      "returnPct": 29.76
+    },
+    {
+      "year": 2009,
+      "avg": 974.15,
+      "high": 1226.4,
+      "low": 805.6,
+      "close": 1095.2,
+      "returnPct": 23.95
+    },
+    {
+      "year": 2008,
+      "avg": 870.98,
+      "high": 1014.6,
+      "low": 681,
+      "close": 883.6,
+      "returnPct": 5.83
+    },
+    {
+      "year": 2007,
+      "avg": 697.01,
+      "high": 843.2,
+      "low": 607,
+      "close": 834.9,
+      "returnPct": 31.44
+    },
+    {
+      "year": 2006,
+      "avg": 604.22,
+      "high": 723,
+      "low": 518.6,
+      "close": 635.2,
+      "returnPct": 22.84
+    },
+    {
+      "year": 2005,
+      "avg": 445.27,
+      "high": 538.5,
+      "low": 410.1,
+      "close": 517.1,
+      "returnPct": 18.19
+    },
+    {
+      "year": 2004,
+      "avg": 409.52,
+      "high": 456.5,
+      "low": 375.8,
+      "close": 437.5,
+      "returnPct": 5.24
+    },
+    {
+      "year": 2003,
+      "avg": 363.72,
+      "high": 417.2,
+      "low": 319.3,
+      "close": 415.7,
+      "returnPct": 19.59
+    },
+    {
+      "year": 2002,
+      "avg": 310.48,
+      "high": 350.5,
+      "low": 278.1,
+      "close": 347.6,
+      "returnPct": 24.72
+    },
+    {
+      "year": 2001,
+      "avg": 271.04,
+      "high": 294,
+      "low": 255,
+      "close": 278.7,
+      "returnPct": 2.46
+    },
+    {
+      "year": 2000,
+      "avg": 270.28,
+      "high": 278.4,
+      "low": 263.9,
+      "close": 272,
+      "returnPct": -8.11
+    },
+    {
+      "year": 1999,
+      "avg": 278.77,
+      "high": 326,
+      "low": 252.8,
+      "close": 296,
+      "returnPct": 2.07
+    },
+    {
+      "year": 1998,
+      "avg": 294.16,
+      "high": 314.6,
+      "low": 273.2,
+      "close": 290,
+      "returnPct": -0.17
+    },
+    {
+      "year": 1997,
+      "avg": 331.1,
+      "high": 368.5,
+      "low": 283,
+      "close": 290.5,
+      "returnPct": -21.49
+    },
+    {
+      "year": 1996,
+      "avg": 387.7,
+      "high": 416.25,
+      "low": 353,
+      "close": 370,
+      "returnPct": -4.64
+    },
+    {
+      "year": 1995,
+      "avg": 384.16,
+      "high": 396,
+      "low": 372.4,
+      "close": 388,
+      "returnPct": 1.7
+    },
+    {
+      "year": 1994,
+      "avg": 384.01,
+      "high": 396.5,
+      "low": 370.1,
+      "close": 381.5,
+      "returnPct": -2.18
+    },
+    {
+      "year": 1993,
+      "avg": 359.77,
+      "high": 405.5,
+      "low": 326,
+      "close": 390,
+      "returnPct": 17.12
+    },
+    {
+      "year": 1992,
+      "avg": 343.73,
+      "high": 359.5,
+      "low": 330.25,
+      "close": 333,
+      "returnPct": -5.53
+    },
+    {
+      "year": 1991,
+      "avg": 362.18,
+      "high": 403,
+      "low": 350.25,
+      "close": 352.5,
+      "returnPct": -9.03
+    },
+    {
+      "year": 1990,
+      "avg": 383.47,
+      "high": 424,
+      "low": 346,
+      "close": 387.5,
+      "returnPct": -9.88
+    },
+    {
+      "year": 1989,
+      "avg": 381.43,
+      "high": 416.75,
+      "low": 356,
+      "close": 430,
+      "returnPct": 0.47
+    },
+    {
+      "year": 1988,
+      "avg": 437.05,
+      "high": 484.5,
+      "low": 395,
+      "close": 428,
+      "returnPct": -15.91
+    },
+    {
+      "year": 1987,
+      "avg": 446.47,
+      "high": 502.5,
+      "low": 393.5,
+      "close": 509,
+      "returnPct": 23.84
+    },
+    {
+      "year": 1986,
+      "avg": 367.69,
+      "high": 440,
+      "low": 327,
+      "close": 411,
+      "returnPct": 21.24
+    },
+    {
+      "year": 1985,
+      "avg": 317.91,
+      "high": 339,
+      "low": 284.25,
+      "close": 339,
+      "returnPct": 8.13
+    },
+    {
+      "year": 1984,
+      "avg": 360.48,
+      "high": 406.5,
+      "low": 304.5,
+      "close": 313.5,
+      "returnPct": -18.68
+    },
+    {
+      "year": 1983,
+      "avg": 422.53,
+      "high": 511.5,
+      "low": 399.5,
+      "close": 385.5,
+      "returnPct": -15.18
+    },
+    {
+      "year": 1982,
+      "avg": 375.8,
+      "high": 488.5,
+      "low": 296.5,
+      "close": 454.5,
+      "returnPct": 16.02
+    },
+    {
+      "year": 1981,
+      "avg": 459.75,
+      "high": 599,
+      "low": 391,
+      "close": 391.75,
+      "returnPct": -32.57
+    },
+    {
+      "year": 1980,
+      "avg": 607.86,
+      "high": 850,
+      "low": 474,
+      "close": 581,
+      "returnPct": 10.88
+    },
+    {
+      "year": 1979,
+      "avg": 306.67,
+      "high": 524,
+      "low": 216.5,
+      "close": 524,
+      "returnPct": 125.04
+    },
+    {
+      "year": 1978,
+      "avg": 193.24,
+      "high": 243.65,
+      "low": 167.8,
+      "close": 232.85,
+      "returnPct": 33.15
+    },
+    {
+      "year": 1977,
+      "avg": 147.72,
+      "high": 175.8,
+      "low": 130,
+      "close": 174.88,
+      "returnPct": 23.33
+    },
+    {
+      "year": 1976,
+      "avg": 124.82,
+      "high": 145,
+      "low": 103.05,
+      "close": 141.8,
+      "returnPct": -0.14
+    },
+    {
+      "year": 1975,
+      "avg": 161.03,
+      "high": 186.5,
+      "low": 126,
+      "close": 142,
+      "returnPct": -25.24
+    },
+    {
+      "year": 1974,
+      "avg": 159.25,
+      "high": 197.5,
+      "low": 115,
+      "close": 189.95,
+      "returnPct": 65.17
+    },
+    {
+      "year": 1973,
+      "avg": 97.33,
+      "high": 127,
+      "low": 64.5,
+      "close": 115,
+      "returnPct": 72.93
+    },
+    {
+      "year": 1972,
+      "avg": 58.16,
+      "high": 70,
+      "low": 43.8,
+      "close": 66.5,
+      "returnPct": 47.78
+    },
+    {
+      "year": 1971,
+      "avg": 40.8,
+      "high": 43.9,
+      "low": 37.38,
+      "close": 45,
+      "returnPct": 20.39
+    },
+    {
+      "year": 1970,
+      "avg": 35.94,
+      "high": 39.19,
+      "low": 34.75,
+      "close": 37.38,
+      "returnPct": 6.19
+    }
+  ],
+  "silverYearly": [
+    {
+      "year": 2026,
+      "avg": 67.19,
+      "high": 121.3,
+      "low": 40.05,
+      "close": 42.46,
+      "returnPct": -39.46
+    },
+    {
+      "year": 2025,
+      "avg": 40.12,
+      "high": 79.7,
+      "low": 28.31,
+      "close": 70.13,
+      "returnPct": 142.33
+    },
+    {
+      "year": 2024,
+      "avg": 28.3,
+      "high": 34.83,
+      "low": 21.92,
+      "close": 28.94,
+      "returnPct": 21.34
+    },
+    {
+      "year": 2023,
+      "avg": 23.39,
+      "high": 26.2,
+      "low": 19.83,
+      "close": 23.85,
+      "returnPct": -0.04
+    },
+    {
+      "year": 2022,
+      "avg": 21.76,
+      "high": 27.31,
+      "low": 17.32,
+      "close": 23.86,
+      "returnPct": 2.27
+    },
+    {
+      "year": 2021,
+      "avg": 25.14,
+      "high": 30.16,
+      "low": 21.46,
+      "close": 23.33,
+      "returnPct": -11.39
+    },
+    {
+      "year": 2020,
+      "avg": 20.65,
+      "high": 29.53,
+      "low": 11.73,
+      "close": 26.33,
+      "returnPct": 47.67
+    },
+    {
+      "year": 2019,
+      "avg": 16.16,
+      "high": 19.54,
+      "low": 14.24,
+      "close": 17.83,
+      "returnPct": 15.55
+    },
+    {
+      "year": 2018,
+      "avg": 15.65,
+      "high": 17.55,
+      "low": 13.91,
+      "close": 15.43,
+      "returnPct": -9.55
+    },
+    {
+      "year": 2017,
+      "avg": 17.02,
+      "high": 18.5,
+      "low": 15.15,
+      "close": 17.06,
+      "returnPct": 7.03
+    },
+    {
+      "year": 2016,
+      "avg": 17.13,
+      "high": 21.09,
+      "low": 13.71,
+      "close": 15.94,
+      "returnPct": 15.76
+    },
+    {
+      "year": 2015,
+      "avg": 15.66,
+      "high": 18.35,
+      "low": 13.64,
+      "close": 13.77,
+      "returnPct": -11.5
+    },
+    {
+      "year": 2014,
+      "avg": 19.03,
+      "high": 22.05,
+      "low": 14.1,
+      "close": 15.56,
+      "returnPct": -19.54
+    },
+    {
+      "year": 2013,
+      "avg": 23.75,
+      "high": 32.41,
+      "low": 18.18,
+      "close": 19.34,
+      "returnPct": -35.9
+    },
+    {
+      "year": 2012,
+      "avg": 31.14,
+      "high": 37.48,
+      "low": 26.07,
+      "close": 30.17,
+      "returnPct": 8.21
+    },
+    {
+      "year": 2011,
+      "avg": 35.25,
+      "high": 49.52,
+      "low": 26.39,
+      "close": 27.88,
+      "returnPct": -9.8
+    },
+    {
+      "year": 2010,
+      "avg": 20.24,
+      "high": 30.9,
+      "low": 14.82,
+      "close": 30.91,
+      "returnPct": 83.77
+    },
+    {
+      "year": 2009,
+      "avg": 14.7,
+      "high": 19.43,
+      "low": 10.37,
+      "close": 16.82,
+      "returnPct": 49.25
+    },
+    {
+      "year": 2008,
+      "avg": 14.95,
+      "high": 21.18,
+      "low": 8.78,
+      "close": 11.27,
+      "returnPct": -23.85
+    },
+    {
+      "year": 2007,
+      "avg": 13.38,
+      "high": 15.5,
+      "low": 11.47,
+      "close": 14.8,
+      "returnPct": 15.44
+    },
+    {
+      "year": 2006,
+      "avg": 11.55,
+      "high": 14.95,
+      "low": 8.81,
+      "close": 12.82,
+      "returnPct": 45.35
+    },
+    {
+      "year": 2005,
+      "avg": 7.32,
+      "high": 9.17,
+      "low": 6.41,
+      "close": 8.82,
+      "returnPct": 29.52
+    },
+    {
+      "year": 2004,
+      "avg": 6.69,
+      "high": 8.21,
+      "low": 5.49,
+      "close": 6.81,
+      "returnPct": 14.45
+    },
+    {
+      "year": 2003,
+      "avg": 4.89,
+      "high": 5.98,
+      "low": 4.35,
+      "close": 5.95,
+      "returnPct": 23.96
+    },
+    {
+      "year": 2002,
+      "avg": 4.6,
+      "high": 5.15,
+      "low": 4.22,
+      "close": 4.8,
+      "returnPct": 4.8
+    },
+    {
+      "year": 2001,
+      "avg": 4.36,
+      "high": 4.8,
+      "low": 4.03,
+      "close": 4.58,
+      "returnPct": -0.22
+    },
+    {
+      "year": 2000,
+      "avg": 4.78,
+      "high": 5.05,
+      "low": 4.55,
+      "close": 4.59,
+      "returnPct": -13.88
+    },
+    {
+      "year": 1999,
+      "avg": 5.22,
+      "high": 5.75,
+      "low": 4.88,
+      "close": 5.33,
+      "returnPct": 6.81
+    },
+    {
+      "year": 1998,
+      "avg": 5.55,
+      "high": 7.81,
+      "low": 4.62,
+      "close": 4.99,
+      "returnPct": -17.11
+    },
+    {
+      "year": 1997,
+      "avg": 4.91,
+      "high": 6.27,
+      "low": 4.22,
+      "close": 6.02,
+      "returnPct": 25.68
+    },
+    {
+      "year": 1996,
+      "avg": 5.2,
+      "high": 5.83,
+      "low": 4.71,
+      "close": 4.79,
+      "returnPct": -7.17
+    },
+    {
+      "year": 1995,
+      "avg": 5.2,
+      "high": 6.04,
+      "low": 4.41,
+      "close": 5.16,
+      "returnPct": 5.74
+    },
+    {
+      "year": 1994,
+      "avg": 5.28,
+      "high": 5.75,
+      "low": 4.59,
+      "close": 4.88,
+      "returnPct": -4.69
+    },
+    {
+      "year": 1993,
+      "avg": 4.31,
+      "high": 5.42,
+      "low": 3.56,
+      "close": 5.12,
+      "returnPct": 39.51
+    },
+    {
+      "year": 1992,
+      "avg": 3.95,
+      "high": 4.32,
+      "low": 3.65,
+      "close": 3.67,
+      "returnPct": -5.41
+    },
+    {
+      "year": 1991,
+      "avg": 4.05,
+      "high": 4.54,
+      "low": 3.55,
+      "close": 3.88,
+      "returnPct": -6.73
+    },
+    {
+      "year": 1990,
+      "avg": 4.83,
+      "high": 5.34,
+      "low": 3.95,
+      "close": 4.16,
+      "returnPct": -20.15
+    },
+    {
+      "year": 1989,
+      "avg": 5.51,
+      "high": 6.22,
+      "low": 5.05,
+      "close": 5.21,
+      "returnPct": -14.03
+    },
+    {
+      "year": 1988,
+      "avg": 6.53,
+      "high": 7.82,
+      "low": 6.04,
+      "close": 6.06,
+      "returnPct": -9.55
+    },
+    {
+      "year": 1987,
+      "avg": 7.01,
+      "high": 10.93,
+      "low": 5.36,
+      "close": 6.7,
+      "returnPct": 26.89
+    },
+    {
+      "year": 1986,
+      "avg": 5.44,
+      "high": 6.31,
+      "low": 4.85,
+      "close": 5.28,
+      "returnPct": -9.43
+    },
+    {
+      "year": 1985,
+      "avg": 6.12,
+      "high": 6.75,
+      "low": 5.45,
+      "close": 5.83,
+      "returnPct": -7.31
+    },
+    {
+      "year": 1984,
+      "avg": 8.14,
+      "high": 10.13,
+      "low": 6.26,
+      "close": 6.29,
+      "returnPct": -29.72
+    },
+    {
+      "year": 1983,
+      "avg": 11.43,
+      "high": 14.67,
+      "low": 8.37,
+      "close": 8.95,
+      "returnPct": -17.44
+    },
+    {
+      "year": 1982,
+      "avg": 7.93,
+      "high": 11.2,
+      "low": 4.9,
+      "close": 10.84,
+      "returnPct": 32.84
+    },
+    {
+      "year": 1981,
+      "avg": 10.52,
+      "high": 16.45,
+      "low": 8.03,
+      "close": 8.16,
+      "returnPct": -47.69
+    },
+    {
+      "year": 1980,
+      "avg": 20.8,
+      "high": 49.45,
+      "low": 10.8,
+      "close": 15.6,
+      "returnPct": -44.29
+    },
+    {
+      "year": 1979,
+      "avg": 11.1,
+      "high": 28,
+      "low": 5.94,
+      "close": 28,
+      "returnPct": 366.67
+    },
+    {
+      "year": 1978,
+      "avg": 5.42,
+      "high": 6.3,
+      "low": 4.83,
+      "close": 6,
+      "returnPct": 25.52
+    },
+    {
+      "year": 1977,
+      "avg": 4.64,
+      "high": 4.98,
+      "low": 4.3,
+      "close": 4.78,
+      "returnPct": 9.63
+    },
+    {
+      "year": 1976,
+      "avg": 4.36,
+      "high": 5.06,
+      "low": 3.81,
+      "close": 4.36,
+      "returnPct": 4.56
+    },
+    {
+      "year": 1975,
+      "avg": 4.42,
+      "high": 5.23,
+      "low": 3.91,
+      "close": 4.17,
+      "returnPct": -4.14
+    },
+    {
+      "year": 1974,
+      "avg": 4.71,
+      "high": 6.7,
+      "low": 3.22,
+      "close": 4.35,
+      "returnPct": 33.85
+    },
+    {
+      "year": 1973,
+      "avg": 2.56,
+      "high": 3.38,
+      "low": 1.96,
+      "close": 3.25,
+      "returnPct": 62.5
+    },
+    {
+      "year": 1972,
+      "avg": 1.68,
+      "high": 2.04,
+      "low": 1.35,
+      "close": 2,
+      "returnPct": 43.88
+    },
+    {
+      "year": 1971,
+      "avg": 1.55,
+      "high": 1.7,
+      "low": 1.29,
+      "close": 1.39,
+      "returnPct": -15.24
+    },
+    {
+      "year": 1970,
+      "avg": 1.77,
+      "high": 1.94,
+      "low": 1.56,
+      "close": 1.64,
+      "returnPct": -8.38
+    }
+  ]
+}

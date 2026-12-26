@@ -1,0 +1,288 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NepaCalc//Nepali Calendar Holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nepal Public Holidays 2083 BS
+X-WR-TIMEZONE:Asia/Kathmandu
+BEGIN:VEVENT
+UID:2083-01-01-nepali-new-year-2083-bs-mesh-sankranti@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260414
+DTEND;VALUE=DATE:20260415
+SUMMARY:Nepali New Year 2083 BS / Mesh Sankranti (नयाँ वर्ष २०८३ / मेष संक्रान्ति / बिस्का जात्रा)
+DESCRIPTION:1 Baisakh 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-01-18-labour-day-buddha-jayanti-ubhauli-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:Labour Day / Buddha Jayanti / Ubhauli Parba (अन्तर्राष्ट्रिय श्रमिक दिवस / बुद्ध जयन्ती / उभौली पर्व)
+DESCRIPTION:18 Baisakh 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-02-15-ganatantra-diwas-republic-day-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260530
+SUMMARY:Ganatantra Diwas (Republic Day) (गणतन्त्र दिवस)
+DESCRIPTION:15 Jestha 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-05-12-janai-purnima-raksha-bandhan@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+SUMMARY:Janai Purnima / Raksha Bandhan (जनै पूर्णिमा / रक्षा बन्धन / क्वाँटी पुन्ही)
+DESCRIPTION:12 Bhadra 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-05-13-gai-jatra-kathmandu-valley-holiday-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260830
+SUMMARY:Gai Jatra (Kathmandu Valley Holiday) (गाई जात्रा (काठमाडौँ उपत्यका बिदा))
+DESCRIPTION:13 Bhadra 2083 BS | Scope: Kathmandu Valley | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-05-19-shree-krishna-janmashtami-gaura-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+SUMMARY:Shree Krishna Janmashtami / Gaura Parba (श्रीकृष्ण जन्माष्टमी / गौरा पर्व)
+DESCRIPTION:19 Bhadra 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-05-29-haritalika-teej@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260914
+DTEND;VALUE=DATE:20260915
+SUMMARY:Haritalika Teej (हरितालिका तीज व्रत)
+DESCRIPTION:29 Bhadra 2083 BS | Scope: Women Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-06-03-constitution-day-samvidhan-diwas-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260919
+DTEND;VALUE=DATE:20260920
+SUMMARY:Constitution Day (Samvidhan Diwas) (संविधान दिवस (राष्ट्रिय दिवस))
+DESCRIPTION:3 Ashwin 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-06-10-indra-jatra-kathmandu-valley-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260927
+SUMMARY:Indra Jatra (Kathmandu Valley) (इन्द्र जात्रा (काठमाडौँ उपत्यका))
+DESCRIPTION:10 Ashwin 2083 BS | Scope: Kathmandu Valley | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-06-25-ghatasthapana-bada-dashain-starts-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261011
+DTEND;VALUE=DATE:20261012
+SUMMARY:Ghatasthapana (Bada Dashain Starts) (घटस्थापना (बडादशैं सुरु))
+DESCRIPTION:25 Ashwin 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-06-31-fulpati-dashain-holiday-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:Fulpati (Dashain Holiday) (फूलपाती (बडादशैं बिदा))
+DESCRIPTION:31 Ashwin 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-01-maha-ashtami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261018
+DTEND;VALUE=DATE:20261019
+SUMMARY:Maha Ashtami (महाष्टमी व्रत)
+DESCRIPTION:1 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-03-maha-navami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261020
+DTEND;VALUE=DATE:20261021
+SUMMARY:Maha Navami (महानवमी)
+DESCRIPTION:3 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-04-vijaya-dashami-dashain-tika-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261022
+SUMMARY:Vijaya Dashami (Dashain Tika) (विजया दशमी (टीका))
+DESCRIPTION:4 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-05-papankusha-ekadashi-dashain-holiday-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:Papankusha Ekadashi (Dashain Holiday) (पापाङ्कुशा एकादशी (दशैं बिदा))
+DESCRIPTION:5 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-06-dwadashi-dashain-holiday-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Dwadashi (Dashain Holiday) (द्वादशी (दशैं बिदा))
+DESCRIPTION:6 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-23-laxmi-puja-deepawali-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261109
+DTEND;VALUE=DATE:20261110
+SUMMARY:Laxmi Puja (Deepawali) (लक्ष्मी पूजा / सुखरात्री)
+DESCRIPTION:23 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-24-govardhan-puja-mha-puja-nepal-sambat-1147@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261110
+DTEND;VALUE=DATE:20261111
+SUMMARY:Govardhan Puja / Mha Puja / Nepal Sambat 1147 (गोवर्धन पूजा / म्ह पूजा / ने.सं. ११४७)
+DESCRIPTION:24 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-25-bhai-tika-kija-puja@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:Bhai Tika / Kija Puja (भाइटीका / किजा पूजा)
+DESCRIPTION:25 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-07-29-chhath-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+SUMMARY:Chhath Parba (छठ पर्व)
+DESCRIPTION:29 Kartik 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-08-08-guru-nanak-jayanti-mangsir-purnima@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:Guru Nanak Jayanti / Mangsir Purnima (गुरु नानक जयन्ती / कार्तिक स्नान समाप्ति)
+DESCRIPTION:8 Mangsir 2083 BS | Scope: Community / Regional | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-08-17-intl-day-of-persons-with-disabilities@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261204
+SUMMARY:Intl Day of Persons with Disabilities (अन्तर्राष्ट्रिय अपाङ्ग दिवस)
+DESCRIPTION:17 Mangsir 2083 BS | Scope: Community / Regional | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-09-09-yomari-punhi-udhauli-parba-jyapu-diwas@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Yomari Punhi / Udhauli Parba / Jyapu Diwas (योमरी पुन्ही / उधौली पर्व / धान्य पूर्णिमा / ज्यापु दिवस)
+DESCRIPTION:9 Poush 2083 BS | Scope: Community / Regional | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-09-10-christmas-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Christmas Day (क्रिसमस डे)
+DESCRIPTION:10 Poush 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-09-15-tamu-lhosar-gurung-new-year-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Tamu Lhosar (Gurung New Year) (तमु ल्होसार)
+DESCRIPTION:15 Poush 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-09-27-prithvi-jayanti-national-unity-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Prithvi Jayanti / National Unity Day (पृथ्वी जयन्ती / राष्ट्रिय एकता दिवस)
+DESCRIPTION:27 Poush 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-10-01-maghe-sankranti-maghi-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Maghe Sankranti / Maghi Parba (माघे संक्रान्ति / मकर संक्रान्ति / माघी पर्व)
+DESCRIPTION:1 Magh 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-10-24-sonam-lhosar-tamang-new-year-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270207
+DTEND;VALUE=DATE:20270208
+SUMMARY:Sonam Lhosar (Tamang New Year) (सोनाम ल्होसार (तामाङ नयाँ वर्ष))
+DESCRIPTION:24 Magh 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-11-07-national-democracy-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270220
+SUMMARY:National Democracy Day (राष्ट्रिय प्रजातन्त्र दिवस)
+DESCRIPTION:7 Falgun 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-11-22-maha-shivaratri-nepal-army-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Maha Shivaratri / Nepal Army Day (महाशिवरात्रि / नेपाली सेना दिवस)
+DESCRIPTION:22 Falgun 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-11-24-international-women-s-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:International Women’s Day (अन्तर्राष्ट्रिय महिला दिवस (८ मार्च))
+DESCRIPTION:24 Falgun 2083 BS | Scope: Women Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-11-25-gyalpo-lhosar-sherpa-new-year-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270309
+DTEND;VALUE=DATE:20270310
+SUMMARY:Gyalpo Lhosar (Sherpa New Year) (ग्याल्पो ल्होसार (शेर्पा नयाँ वर्ष))
+DESCRIPTION:25 Falgun 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-12-07-fagu-purnima-holi-hill-districts-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Fagu Purnima / Holi (Hill Districts) (फागु पूर्णिमा (होली - पहाडी जिल्ला))
+DESCRIPTION:7 Chaitra 2083 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-12-08-fagu-purnima-holi-terai-districts-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Fagu Purnima / Holi (Terai Districts) (फागु पूर्णिमा (होली - तराई जिल्ला))
+DESCRIPTION:8 Chaitra 2083 BS | Scope: Community / Regional | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+BEGIN:VEVENT
+UID:2083-12-23-ghode-jatra-kathmandu-valley-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Ghode Jatra (Kathmandu Valley) (घोडे जात्रा (काठमाडौँ उपत्यका बिदा))
+DESCRIPTION:23 Chaitra 2083 BS | Scope: Kathmandu Valley | Source: https://nepacalc.com/nepali-calendar/2083/
+END:VEVENT
+END:VCALENDAR

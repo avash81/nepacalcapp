@@ -1,0 +1,208 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NepaCalc//Nepali Calendar Holidays//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Nepal Public Holidays 2082 BS
+X-WR-TIMEZONE:Asia/Kathmandu
+BEGIN:VEVENT
+UID:2082-01-01-nepali-new-year-2082-bs@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250414
+DTEND;VALUE=DATE:20250415
+SUMMARY:Nepali New Year 2082 BS (नयाँ वर्ष २०८२)
+DESCRIPTION:1 Baisakh 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-01-18-international-labour-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250501
+DTEND;VALUE=DATE:20250502
+SUMMARY:International Labour Day (अन्तर्राष्ट्रिय श्रमिक दिवस)
+DESCRIPTION:18 Baisakh 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-01-29-buddha-jayanti-ubhauli-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250512
+DTEND;VALUE=DATE:20250513
+SUMMARY:Buddha Jayanti / Ubhauli Parba (बुद्ध जयन्ती / उभौली पर्व)
+DESCRIPTION:29 Baisakh 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-02-15-republic-day-ganatantra-diwas-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250529
+DTEND;VALUE=DATE:20250530
+SUMMARY:Republic Day (Ganatantra Diwas) (गणतन्त्र दिवस)
+DESCRIPTION:15 Jestha 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-04-24-janai-purnima-raksha-bandhan@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250809
+DTEND;VALUE=DATE:20250810
+SUMMARY:Janai Purnima / Raksha Bandhan (जनै पूर्णिमा / रक्षा बन्धन)
+DESCRIPTION:24 Shrawan 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-04-31-shree-krishna-janmashtami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250816
+DTEND;VALUE=DATE:20250817
+SUMMARY:Shree Krishna Janmashtami (श्रीकृष्ण जन्माष्टमी)
+DESCRIPTION:31 Shrawan 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-05-10-haritalika-teej@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250826
+DTEND;VALUE=DATE:20250827
+SUMMARY:Haritalika Teej (हरितालिका तीज)
+DESCRIPTION:10 Bhadra 2082 BS | Scope: Women Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-06-03-constitution-day-national-day-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250919
+DTEND;VALUE=DATE:20250920
+SUMMARY:Constitution Day (National Day) (संविधान दिवस)
+DESCRIPTION:3 Ashwin 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-06-06-ghatasthapana-dashain-begins-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250922
+DTEND;VALUE=DATE:20250923
+SUMMARY:Ghatasthapana (Dashain Begins) (घटस्थापना)
+DESCRIPTION:6 Ashwin 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-06-13-fulpati-dashain-holiday-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250929
+DTEND;VALUE=DATE:20250930
+SUMMARY:Fulpati (Dashain Holiday) (फूलपाती)
+DESCRIPTION:13 Ashwin 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-06-14-maha-ashtami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20250930
+DTEND;VALUE=DATE:20251001
+SUMMARY:Maha Ashtami (महाष्टमी)
+DESCRIPTION:14 Ashwin 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-06-15-maha-navami@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251001
+DTEND;VALUE=DATE:20251002
+SUMMARY:Maha Navami (महानवमी)
+DESCRIPTION:15 Ashwin 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-06-16-vijaya-dashami-tika-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251002
+DTEND;VALUE=DATE:20251003
+SUMMARY:Vijaya Dashami (Tika) (विजया दशमी (टीका))
+DESCRIPTION:16 Ashwin 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-07-03-laxmi-puja-tihar-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251020
+DTEND;VALUE=DATE:20251021
+SUMMARY:Laxmi Puja (Tihar) (लक्ष्मी पूजा)
+DESCRIPTION:3 Kartik 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-07-05-mha-puja-govardhan-puja-ns-1146@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251022
+DTEND;VALUE=DATE:20251023
+SUMMARY:Mha Puja / Govardhan Puja / NS 1146 (म्ह पूजा / गोवर्धन पूजा / ने.सं. ११४६)
+DESCRIPTION:5 Kartik 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-07-06-bhai-tika@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251023
+DTEND;VALUE=DATE:20251024
+SUMMARY:Bhai Tika (भाइटीका)
+DESCRIPTION:6 Kartik 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-07-10-chhath-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251027
+DTEND;VALUE=DATE:20251028
+SUMMARY:Chhath Parba (छठ पर्व)
+DESCRIPTION:10 Kartik 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-09-10-christmas-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251225
+DTEND;VALUE=DATE:20251226
+SUMMARY:Christmas Day (क्रिसमस डे)
+DESCRIPTION:10 Poush 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-09-15-tamu-lhosar@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20251230
+DTEND;VALUE=DATE:20251231
+SUMMARY:Tamu Lhosar (तमु ल्होसार)
+DESCRIPTION:15 Poush 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-09-27-prithvi-jayanti-national-unity-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260111
+DTEND;VALUE=DATE:20260112
+SUMMARY:Prithvi Jayanti / National Unity Day (पृथ्वी जयन्ती / राष्ट्रिय एकता दिवस)
+DESCRIPTION:27 Poush 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-10-01-maghe-sankranti-maghi-parba@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260115
+DTEND;VALUE=DATE:20260116
+SUMMARY:Maghe Sankranti / Maghi Parba (माघे संक्रान्ति / माघी पर्व)
+DESCRIPTION:1 Magh 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-11-03-maha-shivaratri@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260215
+DTEND;VALUE=DATE:20260216
+SUMMARY:Maha Shivaratri (महाशिवरात्रि)
+DESCRIPTION:3 Falgun 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-11-07-national-democracy-day@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260219
+DTEND;VALUE=DATE:20260220
+SUMMARY:National Democracy Day (प्रजातन्त्र दिवस)
+DESCRIPTION:7 Falgun 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-11-18-fagu-purnima-holi-hill-districts-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260302
+DTEND;VALUE=DATE:20260303
+SUMMARY:Fagu Purnima / Holi (Hill Districts) (फागु पूर्णिमा (पहाड))
+DESCRIPTION:18 Falgun 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+BEGIN:VEVENT
+UID:2082-11-19-fagu-purnima-holi-terai-districts-@nepacalc.com
+DTSTAMP:20261225T173000Z
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:Fagu Purnima / Holi (Terai Districts) (फागु पूर्णिमा (तराई))
+DESCRIPTION:19 Falgun 2082 BS | Scope: National Holiday | Source: https://nepacalc.com/nepali-calendar/2082/
+END:VEVENT
+END:VCALENDAR

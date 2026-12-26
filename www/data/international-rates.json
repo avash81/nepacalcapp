@@ -1,0 +1,306 @@
+{
+  "gold": {
+    "spotUSD": 3638.47,
+    "change24h": 46.6,
+    "changePercent24h": 1.3,
+    "prevClose": 3591.87,
+    "high24h": 3640.26,
+    "low24h": 3605.91,
+    "updatedAt": "2026-12-24T04:42:39Z"
+  },
+  "silver": {
+    "spotUSD": 42.24,
+    "change24h": 1.47,
+    "changePercent24h": 3.61,
+    "prevClose": 40.77,
+    "high24h": 42.44,
+    "low24h": 41.64,
+    "updatedAt": "2026-12-24T04:42:39Z"
+  },
+  "history30d": {
+    "gold": [
+      {
+        "date": "11-13",
+        "price": 3886.3
+      },
+      {
+        "date": "11-16",
+        "price": 3853
+      },
+      {
+        "date": "11-17",
+        "price": 3864.2
+      },
+      {
+        "date": "11-18",
+        "price": 3741.9
+      },
+      {
+        "date": "11-19",
+        "price": 3685.5
+      },
+      {
+        "date": "11-20",
+        "price": 3515.4
+      },
+      {
+        "date": "11-23",
+        "price": 3651.4
+      },
+      {
+        "date": "11-24",
+        "price": 3561.9
+      },
+      {
+        "date": "11-25",
+        "price": 3535.8
+      },
+      {
+        "date": "11-26",
+        "price": 3595.3
+      },
+      {
+        "date": "11-27",
+        "price": 3639.6
+      },
+      {
+        "date": "11-30",
+        "price": 3665.8
+      },
+      {
+        "date": "12-01",
+        "price": 3627.7
+      },
+      {
+        "date": "12-02",
+        "price": 3679.5
+      },
+      {
+        "date": "12-03",
+        "price": 3770.9
+      },
+      {
+        "date": "12-04",
+        "price": 3783.3
+      },
+      {
+        "date": "12-07",
+        "price": 3784.8
+      },
+      {
+        "date": "12-08",
+        "price": 3797.1
+      },
+      {
+        "date": "12-09",
+        "price": 3801.8
+      },
+      {
+        "date": "12-10",
+        "price": 3745.8
+      },
+      {
+        "date": "12-11",
+        "price": 3743.7
+      },
+      {
+        "date": "12-14",
+        "price": 3689.6
+      },
+      {
+        "date": "12-15",
+        "price": 3738.1
+      },
+      {
+        "date": "12-16",
+        "price": 3638.8
+      },
+      {
+        "date": "12-17",
+        "price": 3734.6
+      },
+      {
+        "date": "12-18",
+        "price": 3677.9
+      },
+      {
+        "date": "12-21",
+        "price": 3635.9
+      },
+      {
+        "date": "12-22",
+        "price": 3607.3
+      },
+      {
+        "date": "12-23",
+        "price": 3618.6
+      },
+      {
+        "date": "12-24",
+        "price": 3654.1
+      }
+    ],
+    "silver": [
+      {
+        "date": "11-13",
+        "price": 49.03
+      },
+      {
+        "date": "11-16",
+        "price": 46.78
+      },
+      {
+        "date": "11-17",
+        "price": 47.29
+      },
+      {
+        "date": "11-18",
+        "price": 45
+      },
+      {
+        "date": "11-19",
+        "price": 44.32
+      },
+      {
+        "date": "11-20",
+        "price": 41.03
+      },
+      {
+        "date": "11-23",
+        "price": 43.15
+      },
+      {
+        "date": "11-24",
+        "price": 40.76
+      },
+      {
+        "date": "11-25",
+        "price": 40.05
+      },
+      {
+        "date": "11-26",
+        "price": 41.74
+      },
+      {
+        "date": "11-27",
+        "price": 43.17
+      },
+      {
+        "date": "11-30",
+        "price": 42.92
+      },
+      {
+        "date": "12-01",
+        "price": 42.8
+      },
+      {
+        "date": "12-02",
+        "price": 44.24
+      },
+      {
+        "date": "12-03",
+        "price": 45.93
+      },
+      {
+        "date": "12-04",
+        "price": 45.68
+      },
+      {
+        "date": "12-07",
+        "price": 44.63
+      },
+      {
+        "date": "12-08",
+        "price": 44.92
+      },
+      {
+        "date": "12-09",
+        "price": 45.47
+      },
+      {
+        "date": "12-10",
+        "price": 43.9
+      },
+      {
+        "date": "12-11",
+        "price": 43.29
+      },
+      {
+        "date": "12-14",
+        "price": 41.73
+      },
+      {
+        "date": "12-15",
+        "price": 42.94
+      },
+      {
+        "date": "12-16",
+        "price": 41.38
+      },
+      {
+        "date": "12-17",
+        "price": 43.32
+      },
+      {
+        "date": "12-18",
+        "price": 42.75
+      },
+      {
+        "date": "12-21",
+        "price": 41.92
+      },
+      {
+        "date": "12-22",
+        "price": 40.98
+      },
+      {
+        "date": "12-23",
+        "price": 41.46
+      },
+      {
+        "date": "12-24",
+        "price": 42.46
+      }
+    ]
+  },
+  "usdNprRate": 148.56,
+  "source": "COMEX / LBMA Spot Benchmark",
+  "published_at": "2026-12-24T04:42:52.644Z",
+  "status": "verified",
+  "platinum": {
+    "spotUSD": 1366.6,
+    "change24h": 62.6,
+    "changePercent24h": 4.8,
+    "prevClose": 1304,
+    "high24h": 1367.6,
+    "low24h": 1337.2,
+    "updatedAt": "2026-12-24T04:31:19.000Z"
+  },
+  "palladium": {
+    "spotUSD": 936,
+    "change24h": 50,
+    "changePercent24h": 5.64,
+    "prevClose": 886,
+    "high24h": 937,
+    "low24h": 913.5,
+    "updatedAt": "2026-12-24T04:31:04.000Z"
+  },
+  "copper": {
+    "spotUSD": 5.52,
+    "change24h": 0.13,
+    "changePercent24h": 2.41,
+    "prevClose": 5.39,
+    "high24h": 5.52,
+    "low24h": 5.47,
+    "updatedAt": "2026-12-24T04:32:00.000Z"
+  },
+  "btcusd": {
+    "spotUSD": 47149.04,
+    "change24h": 148.57,
+    "changePercent24h": 0.32,
+    "prevClose": 47000.47,
+    "high24h": 47196.93,
+    "low24h": 46905.84,
+    "updatedAt": "2026-12-24T04:42:48.000Z"
+  }
+}
