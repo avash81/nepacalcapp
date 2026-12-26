@@ -663,8 +663,17 @@
     const intlSPct = state.rates?.intl?.silver?.changePercent24h;
 
     const rateDate = state.rates?.nepal?.rate_date || '';
-    const fxHighlight = ['USD', 'EUR', 'GBP', 'AUD', 'AED', 'QAR', 'SAR', 'MYR', 'JPY'];
+    const fxHighlight = ['USD', 'EUR', 'GBP', 'AUD', 'JPY', 'SAR', 'QAR', 'AED', 'MYR'];
     const fxList = getNrbRates().filter((r) => fxHighlight.includes(r.iso3));
+
+    const metalPills = [
+      { id: 'platinum-intl', label: state.lang === 'ne' ? 'प्लाटिनम' : 'Platinum', val: state.rates?.intl?.platinum?.spotUSD ? `$${Number(state.rates.intl.platinum.spotUSD).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '--' },
+      { id: 'palladium-intl', label: state.lang === 'ne' ? 'प्यालेडियम' : 'Palladium', val: state.rates?.intl?.palladium?.spotUSD ? `$${Number(state.rates.intl.palladium.spotUSD).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '--' },
+      { id: 'copper-intl', label: state.lang === 'ne' ? 'तामा / lb' : 'Copper / lb', val: state.rates?.intl?.copper?.spotUSD ? `$${Number(state.rates.intl.copper.spotUSD).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : '--' },
+      { id: 'btc-intl', label: 'BTC / USD', val: state.rates?.intl?.btcusd?.spotUSD ? `$${Number(state.rates.intl.btcusd.spotUSD).toLocaleString('en-US', { maximumFractionDigits: 0 })}` : '--' },
+      { id: 'dubai-gold', label: state.lang === 'ne' ? 'दुबई सुन' : 'Dubai Gold', val: state.lang === 'ne' ? 'हेर्नुहोस्' : 'View AED' },
+      { id: 'uk-gold', label: state.lang === 'ne' ? 'UK सुन' : 'UK Gold', val: state.lang === 'ne' ? 'हेर्नुहोस्' : 'View GBP' },
+    ];
 
     return `
       <section class="card">
@@ -718,15 +727,25 @@
             </div>
           </button>
         </div>
-        ${compact && fxList.length ? `
-          <div class="fx-strip">
-            ${fxList.map((r) => `
-              <div class="fx-pill">
-                <span class="fx-iso">${esc(r.iso3)}${Number(r.unit) > 1 ? ` (${r.unit})` : ''}</span>
-                <span class="fx-val">${esc(r.sell)}</span>
-              </div>
+        ${compact ? `
+          <div class="fx-strip" aria-label="Global metals and crypto">
+            ${metalPills.map((m) => `
+              <button type="button" class="fx-pill metal-pill" data-open-tool="${m.id}">
+                <span class="fx-iso">${esc(m.label)}</span>
+                <span class="fx-val">${esc(m.val)}</span>
+              </button>
             `).join('')}
           </div>
+          ${fxList.length ? `
+            <div class="fx-strip" aria-label="NRB forex rates">
+              ${fxList.map((r) => `
+                <button type="button" class="fx-pill" data-open-tool="forex-np">
+                  <span class="fx-iso">${esc(r.iso3)}${Number(r.unit) > 1 ? ` (${r.unit})` : ''}</span>
+                  <span class="fx-val">${esc(r.sell)}</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
         ` : ''}
       </section>
     `;
@@ -790,13 +809,41 @@
     `;
   }
 
+  function renderSearchBar() {
+    const c = t();
+    return `
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">${ICONS.search}</span>
+        <input id="tool-search" class="search-input" type="text" inputmode="search" value="${esc(state.search)}" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off" />
+        ${state.search ? '<button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search">&times;</button>' : ''}
+      </div>
+    `;
+  }
+
   function renderHome() {
     const c = t();
+    const q = state.search.trim().toLowerCase();
+    if (q) {
+      const results = TOOLS.filter((tool) => (
+        tool.title.toLowerCase().includes(q) ||
+        (tool.titleNe && tool.titleNe.toLowerCase().includes(q)) ||
+        tool.desc.toLowerCase().includes(q) ||
+        (tool.descNe && tool.descNe.toLowerCase().includes(q)) ||
+        tool.kw.toLowerCase().includes(q)
+      ));
+      return `
+        ${renderSearchBar()}
+        <div class="section-label">${esc(c.allToolsTitle)} (${results.length})</div>
+        ${renderToolGrid(results)}
+      `;
+    }
+
     const { dateFull } = getNptTodayParts();
     const festivals = getUpcomingFestivals();
     const pinnedTools = TOOLS.filter((tool) => state.pins.includes(tool.id));
 
     return `
+      ${renderSearchBar()}
       <div class="desktop-grid-2 desktop-grid-2-gap">
         <section class="patro-hero">
           <div class="patro-hero-top">
@@ -851,9 +898,8 @@
         </section>
       </div>
 
-      <div class="desktop-grid-2-rates desktop-grid-2-gap">
+      <div class="desktop-grid-2-gap">
         ${renderGoldSilverCard(true)}
-        ${renderFxConverterCard()}
       </div>
 
       <div class="section-label">${esc(c.pinnedTitle)}</div>
@@ -927,11 +973,7 @@
     ];
 
     return `
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">${ICONS.search}</span>
-        <input id="tool-search" class="search-input" type="text" inputmode="search" value="${esc(state.search)}" placeholder="${esc(c.searchPlaceholder)}" autocomplete="off" />
-        ${state.search ? '<button type="button" id="search-clear-btn" class="search-clear" aria-label="Clear search">&times;</button>' : ''}
-      </div>
+      ${renderSearchBar()}
       <div class="chip-row" role="group" aria-label="Category filter">
         ${cats.map((ct) => `<button type="button" class="chip-btn ${state.cat === ct.id ? 'active' : ''}" data-cat="${ct.id}">${esc(ct.label)}</button>`).join('')}
       </div>
