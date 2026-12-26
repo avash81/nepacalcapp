@@ -101,6 +101,21 @@ if (fs.existsSync(pwaManifest) && fs.existsSync(pwaSw)) {
   fail('Missing www/manifest.webmanifest or www/sw.js');
 }
 
+// 7. Check styles.css brace balance so no broken media query ships to Android WebView
+const stylesCss = fs.readFileSync(path.join(wwwDir, 'styles.css'), 'utf8');
+let cssDepth = 0;
+let cssNeg = false;
+for (const ch of stylesCss) {
+  if (ch === '{') cssDepth += 1;
+  if (ch === '}') cssDepth -= 1;
+  if (cssDepth < 0) cssNeg = true;
+}
+if (!cssNeg && cssDepth === 0) {
+  pass('www/styles.css brace balance is valid (depth 0)');
+} else {
+  fail(`www/styles.css brace mismatch (final depth ${cssDepth}, negative=${cssNeg})`);
+}
+
 if (errors > 0) {
   console.error(`\nVerification failed with ${errors} error(s).`);
   process.exit(1);
