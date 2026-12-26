@@ -960,7 +960,6 @@
     const pinnedTools = TOOLS.filter((tool) => state.pins.includes(tool.id));
 
     return `
-      ${renderSearchBar()}
       <div class="desktop-grid-2 desktop-grid-2-gap">
         <section class="patro-hero">
           <div class="patro-hero-top">
