@@ -476,7 +476,8 @@
           if (
             t.startsWith('Research & Methodology:') ||
             t === 'Report data issue ->' ||
-            t.startsWith('Interactive Bikram Sambat Patro (2000 to 2090 BS)')
+            (t.startsWith('Interactive Bikram Sambat Patro (2000 to 2090 BS)') &&
+              el.closest('div')?.querySelector('h1'))
           ) {
             el.style.setProperty('display', 'none', 'important');
           }
@@ -980,6 +981,10 @@
 
       <div class="section-label">${esc(c.pinnedTitle)}</div>
       ${renderToolGrid(pinnedTools.length ? pinnedTools : TOOLS.slice(0, 4))}
+
+      <p class="muted" style="margin:14px 2px 2px;font-size:11.5px;text-align:center;">
+        Interactive Bikram Sambat Patro (2000 to 2090 BS) with daily Tithi, Nakshatra, public holidays, and Bibaha Sait.
+      </p>
     `;
   }
 
