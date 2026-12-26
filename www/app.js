@@ -473,8 +473,24 @@
         doc.querySelectorAll('div, p, section').forEach((el) => {
           if (el.children.length > 10) return;
           const t = (el.textContent || '').trim();
-          if (t.startsWith('Research & Methodology:') || t === 'Report data issue ->') {
+          if (
+            t.startsWith('Research & Methodology:') ||
+            t === 'Report data issue ->' ||
+            t.startsWith('Interactive Bikram Sambat Patro (2000 to 2090 BS)')
+          ) {
             el.style.setProperty('display', 'none', 'important');
+          }
+        });
+
+        // Hide "Copy Date" and "Print" button row inside embedded Nepali Calendar
+        doc.querySelectorAll('button').forEach((btn) => {
+          const bt = (btn.textContent || '').trim().toLowerCase();
+          if (bt === 'copy date' || bt === 'copied' || bt === 'print') {
+            const row = btn.parentElement;
+            btn.style.setProperty('display', 'none', 'important');
+            if (row && row.querySelectorAll('button').length <= 2) {
+              row.style.setProperty('display', 'none', 'important');
+            }
           }
         });
         // Move active tab first in Nepali Date / Calendar tab row so it is never clipped
