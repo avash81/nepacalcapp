@@ -569,6 +569,12 @@
     injectCleanAppCss(els.viewerFrame);
   });
 
+  function toBundleUrl(routePath) {
+    if (!routePath) return '/index.html';
+    if (routePath.endsWith('.html')) return routePath;
+    return `${routePath.replace(/\/+$/, '')}/index.html`;
+  }
+
   function openPath(routePath, title) {
     state.activeTool = { id: routePath, title, path: routePath };
     els.viewerTitle.textContent = title;
@@ -577,7 +583,7 @@
     els.viewerExt.href = `${SITE_BASE}${routePath}`;
     els.viewerLoading.classList.remove('hidden');
     els.viewer.classList.remove('hidden');
-    els.viewerFrame.src = routePath;
+    els.viewerFrame.src = toBundleUrl(routePath);
     triggerHaptic();
   }
 
@@ -595,7 +601,7 @@
     els.viewerExt.href = `${SITE_BASE}${tool.path}`;
     els.viewerLoading.classList.remove('hidden');
     els.viewer.classList.remove('hidden');
-    els.viewerFrame.src = tool.path;
+    els.viewerFrame.src = toBundleUrl(tool.path);
     triggerHaptic();
   }
 
@@ -618,7 +624,7 @@
     if (tabId === 'calendar' && !state.calLoaded) {
       els.calLoading.classList.remove('hidden');
       els.calLoadingLabel.textContent = t().loading;
-      els.calFrame.src = '/nepali-calendar/';
+      els.calFrame.src = toBundleUrl('/nepali-calendar/');
       state.calLoaded = true;
     }
     triggerHaptic();
