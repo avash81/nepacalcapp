@@ -26,6 +26,9 @@ const EXTRA_ROUTES = [
   '/nepali-calendar/2082/',
   '/nepali-calendar/2083/',
   '/nepali-calendar/2084/',
+  '/privacy/',
+  '/terms/',
+  '/contact/',
 ];
 
 function getToolRoutes() {

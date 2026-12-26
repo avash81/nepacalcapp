@@ -474,6 +474,11 @@
           yearSel.addEventListener('change', syncYearTitle);
           syncYearTitle();
         }
+        // Keep external / unbundled site links in a new tab so users never lose the app shell
+        doc.querySelectorAll('a[href^="http"]').forEach((a) => {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        });
       } catch (_) {}
     };
 
@@ -497,6 +502,18 @@
     injectCleanAppCss(els.viewerFrame);
   });
 
+  function openPath(routePath, title) {
+    state.activeTool = { id: routePath, title, path: routePath };
+    els.viewerTitle.textContent = title;
+    els.viewerBackLabel.textContent = t().back;
+    els.viewerLoadingLabel.textContent = t().loading;
+    els.viewerExt.href = `${SITE_BASE}${routePath}`;
+    els.viewerLoading.classList.remove('hidden');
+    els.viewer.classList.remove('hidden');
+    els.viewerFrame.src = routePath;
+    triggerHaptic();
+  }
+
   function openTool(toolId) {
     const tool = TOOLS.find((item) => item.id === toolId);
     if (!tool) return;
@@ -508,7 +525,7 @@
     els.viewerTitle.textContent = state.lang === 'ne' && tool.titleNe ? tool.titleNe : tool.title;
     els.viewerBackLabel.textContent = t().back;
     els.viewerLoadingLabel.textContent = t().loading;
-    els.viewerExt.href = tool.path;
+    els.viewerExt.href = `${SITE_BASE}${tool.path}`;
     els.viewerLoading.classList.remove('hidden');
     els.viewer.classList.remove('hidden');
     els.viewerFrame.src = tool.path;
@@ -1020,15 +1037,15 @@
         <div class="card-head"><h3 class="card-title">${esc(c.morePrivacy)}</h3></div>
         <p class="muted">${esc(c.morePrivacyDesc)}</p>
         <div class="mode-pills">
-          <a class="mode-pill" href="${SITE_BASE}/privacy/" target="_blank" rel="noopener noreferrer">${esc(c.privacy)}</a>
-          <a class="mode-pill" href="${SITE_BASE}/terms/" target="_blank" rel="noopener noreferrer">${esc(c.terms)}</a>
+          <button type="button" class="mode-pill" data-open-path="/privacy/" data-open-title="${esc(c.privacy)}">${esc(c.privacy)}</button>
+          <button type="button" class="mode-pill" data-open-path="/terms/" data-open-title="${esc(c.terms)}">${esc(c.terms)}</button>
         </div>
       </section>
 
       <section class="card">
         <div class="row-between">
           <span class="muted" style="margin:0;">NepaCalc v1.0.0 (${TOOLS.length} Nepal Tools)</span>
-          <a class="refresh-btn" style="text-decoration:none;" href="${SITE_BASE}/contact/" target="_blank" rel="noopener noreferrer">${esc(c.contact)}</a>
+          <button type="button" class="refresh-btn" data-open-path="/contact/" data-open-title="${esc(c.contact)}">${esc(c.contact)}</button>
         </div>
       </section>
     `;
@@ -1093,6 +1110,12 @@
           e.preventDefault();
           openTool(el.getAttribute('data-open-tool'));
         }
+      });
+    });
+
+    els.main.querySelectorAll('[data-open-path]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openPath(btn.getAttribute('data-open-path'), btn.getAttribute('data-open-title') || 'NepaCalc');
       });
     });
 
