@@ -10,6 +10,18 @@ This folder (`nepacalc-app/`) is **completely separate** from your website code 
 
 ## Quick Commands
 
+### Preview in a browser on Windows
+
+Run these commands from the app folder:
+
+```powershell
+Set-Location 'D:\calcpro-FIXED\nepacalc-app'
+npm start
+```
+
+Open http://localhost:3005 and keep the terminal running. Press Ctrl+C to stop.
+The first start may download the static preview utility through npx.
+
 ```powershell
 # 1. Install Capacitor dependencies
 npm install

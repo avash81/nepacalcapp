@@ -4,6 +4,7 @@
   "private": true,
   "description": "NepaCalc Capacitor Android/iOS mobile app shell (separate from website source)",
   "scripts": {
+    "start": "npx --yes serve www --listen 3005",
     "sync:web": "node scripts/sync-web-assets.js",
     "verify": "node scripts/verify-app.js",
     "cap:sync": "npx cap sync android",
