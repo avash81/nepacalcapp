@@ -1,7 +1,7 @@
 {
   "name": "NepaCalc - Nepali Patro & Nepal Tools",
   "short_name": "NepaCalc",
-  "description": "Nepali Calendar 2083, daily gold & silver rates, NRB forex, and 42 Nepal calculators.",
+  "description": "Nepali Calendar 2083, daily gold & silver rates, NRB forex, stopwatch, timer, reminders, and 57 Nepal calculators.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

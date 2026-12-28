@@ -4,6 +4,8 @@
   const STORAGE_THEME = 'nepacalc_app_theme_v1';
   const STORAGE_PINS = 'nepacalc_nepal_pins_v1';
   const STORAGE_RATES = 'nepacalc_cached_rates_v1';
+  const STORAGE_NOTES = 'nepacalc_notes_v1';
+  const STORAGE_CAL_EVENTS = 'nepacalc_live_calendar_events_v1';
 
   const ICONS = {
     home: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"></path></svg>',
@@ -101,6 +103,9 @@
     { id: 'prop-tax', cat: 'bills', icon: 'land', tone: 'slate', title: 'Property Tax Nepal', titleNe: 'सम्पत्ति कर', desc: 'Municipal property tax', descNe: 'नगरपालिका सम्पत्ति कर अनुमान', path: '/calculator/property-tax/', kw: 'property tax municipal nepal' },
 
     // Daily Utilities
+    { id: 'stopwatch', nativeView: 'stopwatch', cat: 'utilities', icon: 'clock', tone: 'teal', title: 'Stopwatch', titleNe: 'स्टपवाच', desc: 'Lap timer with millisecond precision', descNe: 'ल्याप सहितको सटीक स्टपवाच', kw: 'stopwatch lap timer clock' },
+    { id: 'timer', nativeView: 'timer', cat: 'utilities', icon: 'clock', tone: 'amber', title: 'Countdown Timer', titleNe: 'काउन्टडाउन टाइमर', desc: 'Quick presets & custom alerts', descNe: 'द्रुत र कस्टम अलर्ट टाइमर', kw: 'timer countdown alarm alert' },
+    { id: 'notes', nativeView: 'notes', cat: 'utilities', icon: 'book', tone: 'purple', title: 'Notes & Reminders', titleNe: 'नोट र रिमाइन्डर', desc: 'Save events with 2-3 day alerts', descNe: '२-३ दिन अगाडि नै सूचना आउने नोट', kw: 'notes reminder birthday notification event' },
     { id: 'see-gpa', cat: 'utilities', icon: 'book', tone: 'indigo', title: 'SEE GPA Calculator', titleNe: 'SEE GPA क्याल्कुलेटर', desc: 'Grade & GPA estimator', descNe: 'ग्रेड र GPA गणना', path: '/calculator/see-gpa/', kw: 'see gpa grade nepal' },
     { id: 'foreign-emp', cat: 'utilities', icon: 'globe', tone: 'blue', title: 'Foreign Employment', titleNe: 'वैदेशिक रोजगार', desc: 'Cost & return estimator', descNe: 'खर्च र आम्दानी अनुमान', path: '/calculator/foreign-employment/', kw: 'foreign employment baideshik rojgar' },
     { id: 'solar', cat: 'utilities', icon: 'sun', tone: 'amber', title: 'Solar Requirement', titleNe: 'सोलार आवश्यकता', desc: 'Inverter, battery & panel size', descNe: 'इन्भर्टर, ब्याट्री र प्यानल आकार', path: '/calculator/solar-requirement/', kw: 'solar inverter battery nepal' },
@@ -278,8 +283,15 @@
     fxIso: 'USD',
     online: navigator.onLine,
     activeTool: null,
+    activeUtility: null, // 'stopwatch' | 'timer' | 'notes' | null
     calLoaded: false,
+    notes: safeParse(localStorage.getItem(STORAGE_NOTES), []),
+    liveCalEvents: safeParse(localStorage.getItem(STORAGE_CAL_EVENTS), []),
   };
+
+  // In-memory Stopwatch & Timer state
+  let swState = { running: false, elapsedMs: 0, lastTick: 0, laps: [], rafId: null };
+  let tmState = { running: false, remainingMs: 5 * 60 * 1000, totalMs: 5 * 60 * 1000, endAt: 0, intervalId: null };
 
   function safeParse(raw, fallback) {
     try { return raw ? JSON.parse(raw) : fallback; } catch (_) { return fallback; }
@@ -400,13 +412,38 @@
         background: #f3f4f6 !important;
         padding-top: 0 !important;
         margin-top: 0 !important;
-        padding-bottom: 16px !important;
+        padding-bottom: 20px !important;
+        overflow-x: hidden !important;
+        -webkit-text-size-adjust: 100%;
       }
       main,
       .pt-16,
       .mt-16 {
-        padding-top: 8px !important;
+        padding-top: 6px !important;
         margin-top: 0 !important;
+      }
+      @media (max-width: 640px) {
+        input, select, textarea {
+          font-size: 16px !important;
+        }
+        button, [role="button"], select {
+          min-height: 40px;
+        }
+        h1 {
+          font-size: 1.3rem !important;
+          line-height: 1.25 !important;
+          margin-bottom: 6px !important;
+        }
+        table {
+          font-size: 12.5px !important;
+        }
+        .prose {
+          display: none !important;
+        }
+        aside,
+        [aria-label="Table of contents"] {
+          display: none !important;
+        }
       }
     `;
 
@@ -467,13 +504,78 @@
           'regulatory ledger',
           "today's nepali date & nepal standard time guide",
           'official sources & government references',
+          'age in 2083',
+          'birth year',
+          'nepali age calculation',
+          'lok sewa age limit',
+          'documents required for',
+          'what is inclusive',
+          'counting business days',
+          'leap year',
+          'historical context',
+          'how gold is priced',
+          'vat & tax rules',
+          'vat and tax',
+          'import duty',
+          'making charges',
+          'wastage',
+          'how to buy gold',
+          'remittance tips',
+          'exchange rate guide',
+          'about silver',
+          'platinum market',
+          'palladium market',
+          'copper market',
+          'bitcoin market',
+          'disclaimer',
+          'current sebon broker',
+          'nepse capital gains',
+          'understanding wacc',
+          'important calculation assumptions',
+          'worked calculation example',
+          'official sources and update history',
+          'income tax slab',
+          'ssf and cit',
+          'tds rate',
+          'provident fund rules',
+          'gratuity formula',
+          'loan emi formula',
+          'home loan eligibility',
+          'bonus & dividend tax',
+          'nepal budget',
+          'nea electricity tariff',
+          'kukl water',
+          'ropani, aana',
+          'bigha, kattha',
+          'malpot',
+          'vehicle tax rate',
+          'bluebook renewal',
+          'see grading',
+          'solar sizing',
+          'common number & cheque',
+          'momo nutrition',
+          'attendance formula',
         ];
         doc.querySelectorAll('h2, h3').forEach((h) => {
           const txt = (h.textContent || '').trim().toLowerCase();
           if (seoHeadings.some((k) => txt.includes(k))) {
-            const container = h.closest('.mt-12, .mt-10, .mt-8, .pt-8, section, .prose, .card');
-            if (container && !container.querySelector('input, select')) {
+            const container = h.closest('.mt-12, .mt-10, .mt-8, .pt-8, section, .prose, .card, article');
+            if (container && !container.querySelector('input, select, textarea')) {
               container.style.setProperty('display', 'none', 'important');
+            }
+          }
+        });
+
+        // Hide web-only bottom cross-link banners (e.g. nepali-date bottom banner)
+        doc.querySelectorAll('div, p').forEach((el) => {
+          const txt = (el.textContent || '').trim();
+          if (
+            txt.startsWith("Looking for today's Nepali date, Tithi, or public holidays?") &&
+            !el.querySelector('input, select')
+          ) {
+            const box = el.closest('.max-w-\\[1280px\\], .pb-10, div');
+            if (box && !box.querySelector('input, select')) {
+              box.style.setProperty('display', 'none', 'important');
             }
           }
         });
@@ -570,9 +672,13 @@
   });
 
   function toBundleUrl(routePath) {
-    if (!routePath) return '/index.html';
-    if (routePath.endsWith('.html')) return routePath;
-    return `${routePath.replace(/\/+$/, '')}/index.html`;
+    if (!routePath || typeof routePath !== 'string') return '/index.html';
+    const trimmed = routePath.trim();
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) || trimmed.startsWith('//')) {
+      return '/index.html';
+    }
+    if (trimmed.endsWith('.html')) return trimmed;
+    return `${trimmed.replace(/\/+$/, '')}/index.html`;
   }
 
   function openPath(routePath, title) {
@@ -590,10 +696,15 @@
   function openTool(toolId) {
     const tool = TOOLS.find((item) => item.id === toolId);
     if (!tool) return;
+    if (tool.nativeView) {
+      openUtility(tool.nativeView);
+      return;
+    }
     if (tool.id === 'calendar') {
       switchTab('calendar');
       return;
     }
+    state.activeUtility = null;
     state.activeTool = tool;
     els.viewerTitle.textContent = state.lang === 'ne' && tool.titleNe ? tool.titleNe : tool.title;
     els.viewerBackLabel.textContent = t().back;
@@ -603,6 +714,14 @@
     els.viewer.classList.remove('hidden');
     els.viewerFrame.src = toBundleUrl(tool.path);
     triggerHaptic();
+  }
+
+  function openUtility(mode) {
+    if (state.activeTool) closeTool();
+    state.activeUtility = mode;
+    state.tab = 'utility';
+    triggerHaptic();
+    render();
   }
 
   function closeTool() {
@@ -615,10 +734,11 @@
   els.viewerBack.addEventListener('click', closeTool);
 
   function switchTab(tabId, skipHistory) {
-    if (!skipHistory && tabId !== state.tab) {
+    if (!skipHistory && tabId !== state.tab && state.tab !== 'utility') {
       state.tabHistory.push(state.tab);
       if (state.tabHistory.length > 20) state.tabHistory.shift();
     }
+    state.activeUtility = null;
     state.tab = tabId;
     if (tabId !== 'tools') state.search = '';
     if (tabId === 'calendar' && !state.calLoaded) {
@@ -640,6 +760,11 @@
       closeTool();
       return;
     }
+    if (state.activeUtility) {
+      state.activeUtility = null;
+      switchTab(state.tabHistory.pop() || 'home', true);
+      return;
+    }
     if (state.tabHistory.length > 0) {
       const prevTab = state.tabHistory.pop();
       switchTab(prevTab, true);
@@ -653,6 +778,7 @@
   function goHome() {
     closeGlobalSearch();
     if (state.activeTool) closeTool();
+    state.activeUtility = null;
     state.search = '';
     state.tabHistory = [];
     switchTab('home', true);
@@ -706,30 +832,37 @@
   }
 
   async function refreshRates(notifyUser) {
-    const isNative = Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     if (!state.online) {
       if (!state.rates) await loadBundledRates();
       return;
     }
-    if (!isNative) {
-      const ok = await loadBundledRates();
-      if (notifyUser && ok) showToast(t().updated);
-      return;
-    }
+    const bust = Date.now();
     try {
-      const [npRes, fxRes, intlRes] = await Promise.all([
-        fetch(`${SITE_BASE}/data/live-rates.json`, { cache: 'no-store' }),
-        fetch(`${SITE_BASE}/data/forex-rates.json`, { cache: 'no-store' }),
-        fetch(`${SITE_BASE}/data/international-rates.json`, { cache: 'no-store' }),
+      const [npRes, fxRes, intlRes, calRes] = await Promise.all([
+        fetch(`${SITE_BASE}/data/live-rates.json?_t=${bust}`, { cache: 'no-store' }),
+        fetch(`${SITE_BASE}/data/forex-rates.json?_t=${bust}`, { cache: 'no-store' }),
+        fetch(`${SITE_BASE}/data/international-rates.json?_t=${bust}`, { cache: 'no-store' }),
+        fetch(`${SITE_BASE}/data/calendar-events.json?_t=${bust}`, { cache: 'no-store' }).catch(() => null),
       ]);
-      const payload = {
-        updatedAt: new Date().toISOString(),
-        nepal: npRes.ok ? await npRes.json() : null,
-        forex: fxRes.ok ? await fxRes.json() : null,
-        intl: intlRes.ok ? await intlRes.json() : null,
-      };
-      state.rates = payload;
-      persist(STORAGE_RATES, JSON.stringify(payload));
+      if (npRes.ok || fxRes.ok || intlRes.ok) {
+        const payload = {
+          updatedAt: new Date().toISOString(),
+          nepal: npRes.ok ? await npRes.json() : state.rates?.nepal || null,
+          forex: fxRes.ok ? await fxRes.json() : state.rates?.forex || null,
+          intl: intlRes.ok ? await intlRes.json() : state.rates?.intl || null,
+        };
+        state.rates = payload;
+        persist(STORAGE_RATES, JSON.stringify(payload));
+      } else {
+        await loadBundledRates();
+      }
+      if (calRes && calRes.ok) {
+        const calJson = await calRes.json();
+        if (calJson && Array.isArray(calJson.events)) {
+          state.liveCalEvents = calJson.events;
+          persist(STORAGE_CAL_EVENTS, JSON.stringify(calJson.events));
+        }
+      }
       render();
       if (notifyUser) showToast(t().updated);
     } catch (_) {
@@ -786,7 +919,7 @@
     const intlSPct = state.rates?.intl?.silver?.changePercent24h;
 
     const rateDate = state.rates?.nepal?.rate_date || '';
-    const fxHighlight = ['USD', 'EUR', 'GBP', 'AUD', 'JPY', 'SAR', 'QAR', 'AED', 'MYR'];
+    const fxHighlight = ['USD', 'AUD', 'GBP', 'EUR', 'AED', 'SAR', 'QAR', 'MYR', 'JPY'];
     const fxList = getNrbRates().filter((r) => fxHighlight.includes(r.iso3));
 
     const metalPills = [
@@ -802,9 +935,16 @@
       <section class="card">
         <div class="card-head">
           <h3 class="card-title">${esc(c.todayRates)}</h3>
-          <button type="button" class="refresh-btn" id="btn-refresh-rates">${ICONS.refresh}<span>${esc(c.refresh)}</span></button>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button type="button" class="refresh-btn" id="btn-refresh-rates">${ICONS.refresh}<span>${esc(c.refresh)}</span></button>
+            ${compact ? `<button type="button" class="card-action" data-switch-tab="rates">${state.lang === 'ne' ? 'थप हेर्नुहोस्' : 'Check More'} ${ICONS.arrowRight}</button>` : ''}
+          </div>
         </div>
-        <div class="rate-grid-4">
+
+        <div class="rate-subhead">
+          <span>${state.lang === 'ne' ? 'नेपाल सुन र चाँदी (FENEGOSIDA)' : 'Nepal Gold & Silver (Per Tola)'}</span>
+        </div>
+        <div class="rate-split-grid">
           <button type="button" class="rate-tile" data-open-tool="gold-np">
             <div class="rate-tile-top">
               <span class="rate-label">${esc(c.goldLabel)}</span>
@@ -827,6 +967,12 @@
               ${formatDelta(sDiff)}
             </div>
           </button>
+        </div>
+
+        <div class="rate-subhead">
+          <span>${state.lang === 'ne' ? 'अन्तर्राष्ट्रिय सुन र चाँदी (USD/oz)' : 'International Gold & Silver (Spot)'}</span>
+        </div>
+        <div class="rate-split-grid">
           <button type="button" class="rate-tile" data-open-tool="intl-gold">
             <div class="rate-tile-top">
               <span class="rate-label">${esc(c.intlGoldLabel)}</span>
@@ -850,6 +996,7 @@
             </div>
           </button>
         </div>
+
         ${compact ? `
           <div class="fx-strip" aria-label="Global metals and crypto">
             ${metalPills.map((m) => `
@@ -860,11 +1007,15 @@
             `).join('')}
           </div>
           ${fxList.length ? `
+            <div class="rate-subhead" style="margin-top:12px;">
+              <span>${state.lang === 'ne' ? 'नेपाली रुपैयाँ (NPR) विनिमय दर' : 'NPR Exchange Rates (NRB)'}</span>
+              <button type="button" class="card-action" data-switch-tab="rates">${state.lang === 'ne' ? 'सबै दर' : 'Check More'} ${ICONS.arrowRight}</button>
+            </div>
             <div class="fx-strip" aria-label="NRB forex rates">
               ${fxList.map((r) => `
                 <button type="button" class="fx-pill" data-open-tool="forex-np">
                   <span class="fx-iso">${esc(r.iso3)}${Number(r.unit) > 1 ? ` (${r.unit})` : ''}</span>
-                  <span class="fx-val">${esc(r.sell)}</span>
+                  <span class="fx-val">Rs. ${esc(r.sell)}</span>
                 </button>
               `).join('')}
             </div>
@@ -943,6 +1094,240 @@
     `;
   }
 
+  function formatSw(ms) {
+    const totalCs = Math.floor(Math.max(0, ms) / 10);
+    const cs = totalCs % 100;
+    const totalSec = Math.floor(totalCs / 100);
+    const sec = totalSec % 60;
+    const min = Math.floor(totalSec / 60) % 60;
+    const hr = Math.floor(totalSec / 3600);
+    const p2 = (n) => String(n).padStart(2, '0');
+    return hr > 0 ? `${p2(hr)}:${p2(min)}:${p2(sec)}.${p2(cs)}` : `${p2(min)}:${p2(sec)}.${p2(cs)}`;
+  }
+
+  function formatTm(ms) {
+    const totalSec = Math.ceil(Math.max(0, ms) / 1000);
+    const sec = totalSec % 60;
+    const min = Math.floor(totalSec / 60) % 60;
+    const hr = Math.floor(totalSec / 3600);
+    const p2 = (n) => String(n).padStart(2, '0');
+    return `${p2(hr)}:${p2(min)}:${p2(sec)}`;
+  }
+
+  function playChime() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      [0, 0.22, 0.44].forEach((offset) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + 0.19);
+      });
+    } catch (_) {}
+  }
+
+  function getNoteDaysUntil(noteDateIso) {
+    const { iso } = getNptTodayParts();
+    const todayMs = Date.parse(`${iso}T00:00:00Z`);
+    const targetMs = Date.parse(`${noteDateIso}T00:00:00Z`);
+    if (Number.isNaN(targetMs)) return null;
+    return Math.round((targetMs - todayMs) / 86400000);
+  }
+
+  function getUpcomingNotes() {
+    return (state.notes || [])
+      .map((n) => ({ ...n, daysLeft: getNoteDaysUntil(n.date) }))
+      .filter((n) => n.daysLeft !== null && n.daysLeft >= 0 && n.daysLeft <= 3)
+      .sort((a, b) => a.daysLeft - b.daysLeft);
+  }
+
+  async function scheduleNoteNotifications(note) {
+    const ln = getCapPlugin('LocalNotifications');
+    const offsets = [];
+    if (note.notifySameDay) offsets.push({ daysBefore: 0, label: 'Today' });
+    if (note.notify2Days) offsets.push({ daysBefore: 2, label: 'In 2 days' });
+    if (note.notify3Days) offsets.push({ daysBefore: 3, label: 'In 3 days' });
+
+    const baseNum = Math.abs(Number(note.id) || Date.now()) % 10000000;
+    const notifications = [];
+    for (let i = 0; i < offsets.length; i++) {
+      const off = offsets[i];
+      const dt = new Date(`${note.date}T${note.time || '09:00'}:00`);
+      if (Number.isNaN(dt.getTime())) continue;
+      dt.setDate(dt.getDate() - off.daysBefore);
+      if (dt.getTime() <= Date.now()) continue;
+      notifications.push({
+        id: baseNum * 10 + i,
+        title: `${note.title} (${off.label})`,
+        body: note.body ? note.body : `Reminder for ${note.date} (${off.label})`,
+        schedule: { at: dt, allowWhileIdle: true },
+      });
+    }
+
+    if (ln && notifications.length) {
+      try {
+        const perm = await ln.checkPermissions();
+        if (perm.display !== 'granted') {
+          await ln.requestPermissions();
+        }
+        await ln.schedule({ notifications });
+      } catch (_) {}
+    } else if ('Notification' in window && Notification.permission === 'default') {
+      try { await Notification.requestPermission(); } catch (_) {}
+    }
+  }
+
+  async function cancelNoteNotifications(noteId) {
+    const ln = getCapPlugin('LocalNotifications');
+    if (!ln) return;
+    const baseNum = Math.abs(Number(noteId) || 0) % 10000000;
+    try {
+      await ln.cancel({
+        notifications: [{ id: baseNum * 10 }, { id: baseNum * 10 + 1 }, { id: baseNum * 10 + 2 }],
+      });
+    } catch (_) {}
+  }
+
+  function renderUtilityView() {
+    const mode = state.activeUtility || 'stopwatch';
+    const isNe = state.lang === 'ne';
+
+    const tabsHtml = `
+      <div class="util-quick-strip" style="margin-bottom:12px;">
+        <button type="button" class="util-quick-btn ${mode === 'stopwatch' ? 'active' : ''}" data-open-util="stopwatch">
+          ${ICONS.clock}<span>${isNe ? 'स्टपवाच' : 'Stopwatch'}</span>
+        </button>
+        <button type="button" class="util-quick-btn ${mode === 'timer' ? 'active' : ''}" data-open-util="timer">
+          ${ICONS.clock}<span>${isNe ? 'टाइमर' : 'Timer'}</span>
+        </button>
+        <button type="button" class="util-quick-btn ${mode === 'notes' ? 'active' : ''}" data-open-util="notes">
+          ${ICONS.book}<span>${isNe ? 'नोट/रिमाइन्डर' : 'Notes'}</span>
+        </button>
+      </div>
+    `;
+
+    if (mode === 'stopwatch') {
+      return `
+        ${tabsHtml}
+        <section class="card">
+          <div class="card-head">
+            <h3 class="card-title">${isNe ? 'स्टपवाच' : 'Stopwatch'}</h3>
+            <button type="button" class="card-action" id="btn-util-back">${esc(t().back)}</button>
+          </div>
+          <div id="sw-display" class="clock-display">${formatSw(swState.elapsedMs)}</div>
+          <div class="util-btn-row">
+            <button type="button" id="sw-toggle-btn" class="util-btn primary">${swState.running ? (isNe ? 'रोक्नुहोस्' : 'Pause') : (isNe ? 'सुरु गर्नुहोस्' : 'Start')}</button>
+            <button type="button" id="sw-lap-btn" class="util-btn">${isNe ? 'ल्याप' : 'Lap'}</button>
+            <button type="button" id="sw-reset-btn" class="util-btn danger">${isNe ? 'रिसेट' : 'Reset'}</button>
+          </div>
+          ${swState.laps.length ? `
+            <div class="lap-list">
+              ${swState.laps.map((l, idx) => `
+                <div class="lap-row">
+                  <span>Lap ${swState.laps.length - idx}</span>
+                  <strong>${formatSw(l)}</strong>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+      `;
+    }
+
+    if (mode === 'timer') {
+      const presets = [1, 5, 10, 15, 30];
+      return `
+        ${tabsHtml}
+        <section class="card">
+          <div class="card-head">
+            <h3 class="card-title">${isNe ? 'काउन्टडाउन टाइमर' : 'Countdown Timer'}</h3>
+            <button type="button" class="card-action" id="btn-util-back">${esc(t().back)}</button>
+          </div>
+          <div id="tm-display" class="clock-display">${formatTm(tmState.remainingMs)}</div>
+          <div class="fx-presets" style="margin-bottom:12px;">
+            ${presets.map((m) => `<button type="button" class="fx-preset-btn" data-tm-preset="${m}">${m} min</button>`).join('')}
+          </div>
+          <div class="timer-input-grid">
+            <div class="timer-input-box">
+              <label>Hrs</label>
+              <input id="tm-hr" type="number" min="0" max="99" value="0" />
+            </div>
+            <div class="timer-input-box">
+              <label>Min</label>
+              <input id="tm-min" type="number" min="0" max="59" value="5" />
+            </div>
+            <div class="timer-input-box">
+              <label>Sec</label>
+              <input id="tm-sec" type="number" min="0" max="59" value="0" />
+            </div>
+          </div>
+          <div class="util-btn-row">
+            <button type="button" id="tm-set-btn" class="util-btn">${isNe ? 'सेट' : 'Set'}</button>
+            <button type="button" id="tm-toggle-btn" class="util-btn primary">${tmState.running ? (isNe ? 'रोक्नुहोस्' : 'Pause') : (isNe ? 'सुरु' : 'Start')}</button>
+            <button type="button" id="tm-reset-btn" class="util-btn danger">${isNe ? 'रिसेट' : 'Reset'}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    // Notes & Reminders
+    const { iso } = getNptTodayParts();
+    const sortedNotes = [...(state.notes || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+    return `
+      ${tabsHtml}
+      <section class="card">
+        <div class="card-head">
+          <h3 class="card-title">${isNe ? 'नोट र रिमाइन्डर' : 'Notes & Event Reminders'}</h3>
+          <button type="button" class="card-action" id="btn-util-back">${esc(t().back)}</button>
+        </div>
+        <p class="muted" style="margin-top:0;">${isNe ? 'जन्मदिन वा महत्त्वपूर्ण मिति सेभ गर्नुहोस्, २-३ दिन अगाडि र त्यही दिन रिमाइन्डर पाउनुहोस्।' : 'Save birthdays or future dates (e.g. 6 months ahead) and get reminders 2-3 days before and on the day.'}</p>
+        <form id="note-form" class="note-form">
+          <input id="note-title" class="note-field" type="text" placeholder="${isNe ? 'शीर्षक (जस्तै: आमाको जन्मदिन)' : 'Title (e.g. Mom Birthday, Tax Deadline)'}" required />
+          <div style="display:grid;grid-template-columns:1fr 120px;gap:8px;">
+            <input id="note-date" class="note-field" type="date" value="${esc(iso)}" required />
+            <input id="note-time" class="note-field" type="time" value="09:00" />
+          </div>
+          <input id="note-body" class="note-field" type="text" placeholder="${isNe ? 'थप विवरण (ऐच्छिक)' : 'Optional note or details'}" />
+          <div class="note-check-row">
+            <label><input type="checkbox" id="note-rem-3" checked /> 3 days before</label>
+            <label><input type="checkbox" id="note-rem-2" checked /> 2 days before</label>
+            <label><input type="checkbox" id="note-rem-0" checked /> On the day</label>
+          </div>
+          <button type="submit" class="util-btn primary">${isNe ? 'नोट सेभ गर्नुहोस्' : 'Save Note & Schedule Reminder'}</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h3 class="card-title">${isNe ? 'सेभ गरिएका नोटहरू' : 'Saved Notes'} (${sortedNotes.length})</h3>
+        </div>
+        ${sortedNotes.length ? sortedNotes.map((n) => {
+          const d = getNoteDaysUntil(n.date);
+          const badge = d === null ? '' : d === 0 ? 'Today!' : d > 0 ? `In ${d} day${d === 1 ? '' : 's'}` : `${Math.abs(d)}d ago`;
+          const isSoon = d !== null && d >= 0 && d <= 3;
+          return `
+            <div class="note-item">
+              <div>
+                <div style="font-weight:700;font-size:14px;">${esc(n.title)}</div>
+                <div class="muted" style="margin:2px 0;">${esc(n.date)} ${n.time ? `· ${esc(n.time)}` : ''}${n.body ? `: ${esc(n.body)}` : ''}</div>
+                ${badge ? `<span class="note-badge ${isSoon ? 'soon' : ''}">${esc(badge)}</span>` : ''}
+              </div>
+              <button type="button" class="note-del-btn" data-del-note="${esc(n.id)}">Delete</button>
+            </div>
+          `;
+        }).join('') : `<p class="muted" style="margin:0;">${isNe ? 'अहिलेसम्म कुनै नोट छैन।' : 'No saved notes yet.'}</p>`}
+      </section>
+    `;
+  }
+
   function renderHome() {
     const c = t();
     const q = state.search.trim().toLowerCase();
@@ -963,9 +1348,21 @@
 
     const { dateFull } = getNptTodayParts();
     const festivals = getUpcomingFestivals();
+    const upcomingNotes = getUpcomingNotes();
     const pinnedTools = TOOLS.filter((tool) => state.pins.includes(tool.id));
 
     return `
+      ${upcomingNotes.length ? `
+        <div class="reminder-banner">
+          <div>
+            <div class="reminder-banner-title">${state.lang === 'ne' ? 'आउँदै गरेका रिमाइन्डर' : 'Upcoming Reminders'}</div>
+            <div class="reminder-banner-list">
+              ${upcomingNotes.map((n) => `<div>• <strong>${esc(n.title)}</strong>: ${n.daysLeft === 0 ? (state.lang === 'ne' ? 'आज' : 'Today') : `${n.daysLeft}d left (${esc(n.date)})`}</div>`).join('')}
+            </div>
+          </div>
+          <button type="button" class="card-action" data-open-util="notes">${state.lang === 'ne' ? 'हेर्नुहोस्' : 'View'}</button>
+        </div>
+      ` : ''}
       <div class="desktop-grid-2 desktop-grid-2-gap">
         <section class="patro-hero">
           <div class="patro-hero-top">
@@ -1021,6 +1418,18 @@
       </div>
 
       <div class="desktop-grid-2-gap">
+        <div class="section-label">${state.lang === 'ne' ? 'दैनिक उपयोगी टुलहरू' : 'Clock & Notes Utilities'}</div>
+        <div class="util-quick-strip" style="margin-bottom:12px;">
+          <button type="button" class="util-quick-btn" data-open-util="stopwatch">
+            ${ICONS.clock}<span>${state.lang === 'ne' ? 'स्टपवाच' : 'Stopwatch'}</span>
+          </button>
+          <button type="button" class="util-quick-btn" data-open-util="timer">
+            ${ICONS.clock}<span>${state.lang === 'ne' ? 'टाइमर' : 'Timer'}</span>
+          </button>
+          <button type="button" class="util-quick-btn" data-open-util="notes">
+            ${ICONS.book}<span>${state.lang === 'ne' ? 'नोट र रिमाइन्डर' : 'Notes & Alerts'}</span>
+          </button>
+        </div>
         ${renderGoldSilverCard(true)}
       </div>
 
@@ -1176,7 +1585,8 @@
     const selStart = searchHadFocus ? document.activeElement.selectionStart : null;
 
     if (!isCal) {
-      if (state.tab === 'home') els.main.innerHTML = renderHome();
+      if (state.tab === 'utility' && state.activeUtility) els.main.innerHTML = renderUtilityView();
+      else if (state.tab === 'home') els.main.innerHTML = renderHome();
       else if (state.tab === 'rates') els.main.innerHTML = renderRates();
       else if (state.tab === 'tools') els.main.innerHTML = renderTools();
       else els.main.innerHTML = renderMore();
@@ -1301,6 +1711,183 @@
         if (next) next.focus();
       });
     }
+
+    // Native Utility bindings (Stopwatch, Timer, Notes)
+    els.main.querySelectorAll('[data-open-util]').forEach((btn) => {
+      btn.addEventListener('click', () => openUtility(btn.getAttribute('data-open-util')));
+    });
+
+    const utilBackBtn = document.getElementById('btn-util-back');
+    if (utilBackBtn) utilBackBtn.addEventListener('click', goBackPrevious);
+
+    const swToggle = document.getElementById('sw-toggle-btn');
+    const swLap = document.getElementById('sw-lap-btn');
+    const swReset = document.getElementById('sw-reset-btn');
+    const swDisp = document.getElementById('sw-display');
+    if (swToggle && swDisp) {
+      const tickSw = () => {
+        if (!swState.running) return;
+        const now = performance.now();
+        swState.elapsedMs += now - swState.lastTick;
+        swState.lastTick = now;
+        const d = document.getElementById('sw-display');
+        if (d) d.textContent = formatSw(swState.elapsedMs);
+        swState.rafId = requestAnimationFrame(tickSw);
+      };
+      if (swState.running) {
+        cancelAnimationFrame(swState.rafId);
+        swState.rafId = requestAnimationFrame(tickSw);
+      }
+      swToggle.addEventListener('click', () => {
+        if (swState.running) {
+          swState.running = false;
+          cancelAnimationFrame(swState.rafId);
+        } else {
+          swState.running = true;
+          swState.lastTick = performance.now();
+          swState.rafId = requestAnimationFrame(tickSw);
+        }
+        triggerHaptic();
+        render();
+      });
+      if (swLap) {
+        swLap.addEventListener('click', () => {
+          if (swState.elapsedMs > 0) {
+            swState.laps.unshift(swState.elapsedMs);
+            triggerHaptic();
+            render();
+          }
+        });
+      }
+      if (swReset) {
+        swReset.addEventListener('click', () => {
+          swState.running = false;
+          cancelAnimationFrame(swState.rafId);
+          swState.elapsedMs = 0;
+          swState.laps = [];
+          triggerHaptic();
+          render();
+        });
+      }
+    }
+
+    const tmToggle = document.getElementById('tm-toggle-btn');
+    const tmReset = document.getElementById('tm-reset-btn');
+    const tmSet = document.getElementById('tm-set-btn');
+    const tmDisp = document.getElementById('tm-display');
+    if (tmToggle && tmDisp) {
+      const startTimerLoop = () => {
+        clearInterval(tmState.intervalId);
+        tmState.intervalId = setInterval(() => {
+          if (!tmState.running) return;
+          const rem = Math.max(0, tmState.endAt - Date.now());
+          tmState.remainingMs = rem;
+          const d = document.getElementById('tm-display');
+          if (d) d.textContent = formatTm(rem);
+          if (rem <= 0) {
+            tmState.running = false;
+            clearInterval(tmState.intervalId);
+            playChime();
+            triggerHaptic();
+            showToast(state.lang === 'ne' ? 'टाइमर समाप्त भयो!' : 'Timer finished!');
+            render();
+          }
+        }, 200);
+      };
+      if (tmState.running) startTimerLoop();
+
+      els.main.querySelectorAll('[data-tm-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mins = Number(btn.getAttribute('data-tm-preset')) || 1;
+          tmState.running = false;
+          clearInterval(tmState.intervalId);
+          tmState.totalMs = mins * 60 * 1000;
+          tmState.remainingMs = tmState.totalMs;
+          triggerHaptic();
+          render();
+        });
+      });
+
+      if (tmSet) {
+        tmSet.addEventListener('click', () => {
+          const h = Math.max(0, Number(document.getElementById('tm-hr')?.value || 0));
+          const m = Math.max(0, Number(document.getElementById('tm-min')?.value || 0));
+          const s = Math.max(0, Number(document.getElementById('tm-sec')?.value || 0));
+          const ms = (h * 3600 + m * 60 + s) * 1000;
+          if (ms > 0) {
+            tmState.running = false;
+            clearInterval(tmState.intervalId);
+            tmState.totalMs = ms;
+            tmState.remainingMs = ms;
+            triggerHaptic();
+            render();
+          }
+        });
+      }
+
+      tmToggle.addEventListener('click', () => {
+        if (tmState.running) {
+          tmState.running = false;
+          clearInterval(tmState.intervalId);
+        } else {
+          if (tmState.remainingMs <= 0) tmState.remainingMs = tmState.totalMs;
+          tmState.running = true;
+          tmState.endAt = Date.now() + tmState.remainingMs;
+          startTimerLoop();
+        }
+        triggerHaptic();
+        render();
+      });
+
+      if (tmReset) {
+        tmReset.addEventListener('click', () => {
+          tmState.running = false;
+          clearInterval(tmState.intervalId);
+          tmState.remainingMs = tmState.totalMs;
+          triggerHaptic();
+          render();
+        });
+      }
+    }
+
+    const noteForm = document.getElementById('note-form');
+    if (noteForm) {
+      noteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = (document.getElementById('note-title')?.value || '').trim();
+        const date = document.getElementById('note-date')?.value || '';
+        const time = document.getElementById('note-time')?.value || '09:00';
+        const body = (document.getElementById('note-body')?.value || '').trim();
+        if (!title || !date) return;
+        const note = {
+          id: String(Date.now()),
+          title,
+          date,
+          time,
+          body,
+          notify3Days: Boolean(document.getElementById('note-rem-3')?.checked),
+          notify2Days: Boolean(document.getElementById('note-rem-2')?.checked),
+          notifySameDay: Boolean(document.getElementById('note-rem-0')?.checked),
+        };
+        state.notes = [...(state.notes || []), note];
+        persist(STORAGE_NOTES, JSON.stringify(state.notes));
+        await scheduleNoteNotifications(note);
+        triggerHaptic();
+        showToast(state.lang === 'ne' ? 'नोट र रिमाइन्डर सेभ भयो' : 'Note & reminders saved!');
+        render();
+      });
+    }
+
+    els.main.querySelectorAll('[data-del-note]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-del-note');
+        state.notes = (state.notes || []).filter((n) => n.id !== id);
+        persist(STORAGE_NOTES, JSON.stringify(state.notes));
+        await cancelNoteNotifications(id);
+        triggerHaptic();
+        render();
+      });
+    });
   }
 
   // Global quick search overlay (works from every tab & inside any open tool)
